@@ -81,20 +81,19 @@ export function startSiteEffects() {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if ("IntersectionObserver" in window && !reducedMotion.matches) {
-    revealObserver = new IntersectionObserver((entries, observer) => {
+    revealObserver = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove("awaiting-reveal");
-          observer.unobserve(entry.target);
-        }
+        const viewportBottom = entry.rootBounds?.bottom ?? window.innerHeight;
+        const belowViewport = !entry.isIntersecting && entry.boundingClientRect.top >= viewportBottom;
+        entry.target.classList.toggle("awaiting-reveal", belowViewport);
       }
-    }, { threshold: 0.1 });
+    });
 
     for (const section of document.querySelectorAll("[data-reveal]")) {
       if (section.getBoundingClientRect().top >= window.innerHeight) {
         section.classList.add("awaiting-reveal");
-        revealObserver.observe(section);
       }
+      revealObserver.observe(section);
     }
   }
 
