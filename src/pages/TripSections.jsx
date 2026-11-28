@@ -12,9 +12,9 @@ export function TripIntro({ titleId, title, eyebrow, photo, alt, description, ta
         <div className="hero-bottom">
           <div className="trip-hero-links">
             <a className="button button-primary" href={"#" + guideId}>
-              {actionLabel ?? (backHref ? "What to experience" : "Explore the guide")} <span aria-hidden="true">↓</span>
+              {actionLabel ?? (backHref ? "What to experience" : "Explore the guide")}
             </a>
-            {backHref && <a className="destination-link" href={backHref}><span aria-hidden="true">←</span> All destinations</a>}
+            {backHref && <a className="destination-link" href={backHref}>All destinations</a>}
             {credit}
           </div>
           <div className="hero-intro">

@@ -1,3 +1,4 @@
+import DestinationAtlas from "./DestinationAtlas.jsx";
 import Photo from "./Photo.jsx";
 import { destinationGroups, destinations, destinationsPath } from "../destination-links.js";
 import { MombasaOldTownPhoto, MombasaOldTownCredit } from "./MombasaOldTownPhoto.jsx";
@@ -11,7 +12,7 @@ function MoreDestinations({ title, slugs }) {
       <h3>{title}</h3>
       <ul className="collection-links">
         {places.map(({ name, path }) => (
-          <li key={path}><a className="destination-link" href={path}>{name} <span aria-hidden="true">↗</span></a></li>
+          <li key={path}><a className="destination-link" href={path}>{name}</a></li>
         ))}
       </ul>
     </div>
@@ -20,16 +21,7 @@ function MoreDestinations({ title, slugs }) {
 
 export const collections = {
   destinations: {
-    intro: (
-      <TripIntro
-        titleId="collection-title"
-        title="Destinations"
-        eyebrow="Explore Kenya"
-        photo="/assets/mara-storm.jpg"
-        alt=""
-        description="Explore Kenya from the Indian Ocean to Lake Victoria, the central highlands and the far north. Tell us where you’d like to go and we’ll help plan the route."
-      />
-    ),
+    intro: <DestinationAtlas />,
     guide: (
       <TripGuide titleId="collection-guide">
         <h2 id="collection-guide">Where to go in Kenya</h2>
@@ -39,14 +31,14 @@ export const collections = {
               <h3>{name}</h3>
               <ul className="collection-links">
                 {places.map(place => (
-                  <li key={place.path}><a className="destination-link" href={place.path}>{place.name} <span aria-hidden="true">↗</span></a></li>
+                  <li key={place.path}><a className="destination-link" href={place.path}>{place.name}</a></li>
                 ))}
               </ul>
-              {path && <a className="button button-primary" href={path}>Explore {name.toLowerCase()} <span aria-hidden="true">↗</span></a>}
+              {path && <a className="button button-primary" href={path}>Explore {name.toLowerCase()}</a>}
             </article>
           ))}
         </div>
-        <a className="button button-primary directory-contact" href="/contact.html">Plan a route with us <span aria-hidden="true">↗</span></a>
+        <a className="button button-primary directory-contact" href="/contact.html">Plan a route with us</a>
       </TripGuide>
     ),
   },
@@ -68,17 +60,17 @@ export const collections = {
           <div>
             <h3>Game drives</h3>
             <p>Look for elephants around Amboseli’s wetlands or watch for big cats on the open plains of the Maasai Mara. Nairobi National Park is an option for a shorter outing from the city.</p>
-            <a className="destination-link" href="/destinations/safari.html">Explore Kenya safaris <span aria-hidden="true">↗</span></a>
+            <a className="destination-link" href="/destinations/safari.html">Explore Kenya safaris</a>
           </div>
           <div>
             <h3>Hot-air balloon safaris</h3>
             <p>See the Maasai Mara from above at sunrise, when the low light brings out the shape of the plains and riverbanks.</p>
-            <a className="destination-link" href="/destinations/maasai-mara.html">Explore the Maasai Mara <span aria-hidden="true">↗</span></a>
+            <a className="destination-link" href="/destinations/maasai-mara.html">Explore the Maasai Mara</a>
           </div>
           <div>
             <h3>Creek sails and beach days</h3>
             <p>Spend an afternoon on Bofa Beach or take a sunset sail on Kilifi Creek. Leave room in your plans to work around the tides.</p>
-            <a className="destination-link" href="/destinations/kilifi.html">Explore Kilifi <span aria-hidden="true">↗</span></a>
+            <a className="destination-link" href="/destinations/kilifi.html">Explore Kilifi</a>
           </div>
         </div>
       </TripGuide>
@@ -101,7 +93,7 @@ export const collections = {
         <h2 id="collection-guide">Message us on Instagram</h2>
         <p>Share your travel dates, group size, and any places or experiences you’d like to include.</p>
         <div className="collection-links">
-          <a className="button button-primary" href="https://www.instagram.com/voyageonstours/#">Message Voyageon Tours <span aria-hidden="true">↗</span></a>
+          <a className="button button-primary" href="https://www.instagram.com/voyageonstours/#">Message Voyageon Tours</a>
         </div>
       </TripGuide>
     ),
@@ -131,14 +123,14 @@ export const collections = {
             <MombasaOldTownPhoto />
             <h3>Mombasa</h3>
             <p>Explore Old Town on foot, visit Fort Jesus and leave time for Swahili food and the ocean.</p>
-            <a className="destination-link" href="/destinations/mombasa.html">Explore Mombasa <span aria-hidden="true">↗</span></a>
+            <a className="destination-link" href="/destinations/mombasa.html">Explore Mombasa</a>
             <MombasaOldTownCredit />
           </article>
           <article className="collection-card">
             <Photo src="/photos/Kilifi1.jpg" alt="Sailboats on Kilifi Creek beside a palm-lined shore" width="640" height="400" />
             <h3>Kilifi</h3>
             <p>Spend time on the creek, at the beach or among the baobabs at the Mnarani ruins.</p>
-            <a className="destination-link" href="/destinations/kilifi.html">Explore Kilifi <span aria-hidden="true">↗</span></a>
+            <a className="destination-link" href="/destinations/kilifi.html">Explore Kilifi</a>
           </article>
         </div>
         <MoreDestinations title="More of the Kenyan coast" slugs={["diani", "watamu-malindi", "lamu"]} />
@@ -150,7 +142,7 @@ export const collections = {
           <h2 id="collection-plan">Make room for both stops</h2>
           <div className="approach-copy">
             <p>If you have time for Mombasa and Kilifi, give the city a morning for heritage and food, then leave a slower day for the creek and beach. Plan water activities around local conditions and the tide.</p>
-            <a className="button button-primary" href={destinationsPath}>Browse all destinations <span aria-hidden="true">↗</span></a>
+            <a className="button button-primary" href={destinationsPath}>Browse all destinations</a>
           </div>
         </div>
       </section>
@@ -192,7 +184,7 @@ export const collections = {
           <h2 id="collection-plan">Contact Us</h2>
           <div className="approach-copy">
             <p>Tell us a little about the trip you want to take.</p>
-            <a className="button button-primary" href="/contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+            <a className="button button-primary" href="/contact.html">Get in touch</a>
           </div>
         </div>
       </section>
@@ -217,20 +209,20 @@ export const collections = {
             <Photo src="/photos/maasai-mara1.jpg" alt="A male lion standing in tall grass" width="640" height="400" />
             <h3>Maasai Mara</h3>
             <p>Open plains, riverbanks, and long drives with time between outings at camp.</p>
-            <a className="destination-link" href="/destinations/maasai-mara.html">Explore Maasai Mara <span aria-hidden="true">↗</span></a>
+            <a className="destination-link" href="/destinations/maasai-mara.html">Explore Maasai Mara</a>
           </article>
           <article className="collection-card">
             <Photo src="/photos/Amboseli%201.jpg" alt="An elephant beside a track beneath Kilimanjaro" width="640" height="400" />
             <h3>Amboseli</h3>
             <p>Elephants, wetland birdlife, and views of Kilimanjaro when the sky clears.</p>
-            <a className="destination-link" href="/destinations/amboseli.html">Explore Amboseli <span aria-hidden="true">↗</span></a>
+            <a className="destination-link" href="/destinations/amboseli.html">Explore Amboseli</a>
           </article>
           <article className="collection-card">
             <Photo className="nairobi-skyline" src="/photos/commons/nairobi-zebra-skyline.jpg" alt="A zebra on the plains of Nairobi National Park with the city skyline behind it" width="1280" height="965" />
             <small className="photo-credit">Photo by <a href="https://commons.wikimedia.org/wiki/File:Nairobi_National_Park_(August_2025),_Zebra_and_city_skyline.jpg">Addshore</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and cropped for display</small>
             <h3>Nairobi National Park</h3>
             <p>A morning game drive close to the city, with the skyline visible from the plains.</p>
-            <a className="destination-link" href="/destinations/nairobi-national-park.html">Explore Nairobi National Park <span aria-hidden="true">↗</span></a>
+            <a className="destination-link" href="/destinations/nairobi-national-park.html">Explore Nairobi National Park</a>
           </article>
         </div>
         <MoreDestinations title="More safari destinations" slugs={["tsavo", "nakuru", "nanyuki", "samburu"]} />
@@ -242,7 +234,7 @@ export const collections = {
           <h2 id="collection-plan">Build the trip around your time</h2>
           <div className="approach-copy">
             <p>A morning in Nairobi fits into a city stay. If you have several days, choose a reserve to spend more time in so you can take drives at different times of day.</p>
-            <a className="button button-primary" href={destinationsPath}>Browse all destinations <span aria-hidden="true">↗</span></a>
+            <a className="button button-primary" href={destinationsPath}>Browse all destinations</a>
           </div>
         </div>
       </section>

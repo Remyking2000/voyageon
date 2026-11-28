@@ -42,8 +42,8 @@ export default function KenyaDestinationPage({ content }) {
         </p>
       </TripGuide>
       <div className="wrap destination-next" data-reveal="">
-        <a className="destination-link" href={destinationsPath}><span aria-hidden="true">←</span> All destinations</a>
-        <a className="button button-primary" href="/contact.html">Plan this trip <span aria-hidden="true">↗</span></a>
+        <a className="destination-link" href={destinationsPath}>All destinations</a>
+        <a className="button button-primary" href="/contact.html">Plan this trip</a>
       </div>
     </main>
   );

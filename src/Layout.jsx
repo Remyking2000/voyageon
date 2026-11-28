@@ -29,7 +29,7 @@ function SiteHeader({ pagePath }) {
                 {destinationGroups.map(({ id, name, path = destinationsPath + "#" + id, places }) => (
                   <div className="destination-group" key={id}>
                     <a className="destination-group-title" href={path} aria-current={pagePath === path ? "page" : undefined}>
-                      {name} <span aria-hidden="true">↗</span>
+                      {name}
                     </a>
                     <ul>
                       {places.map(place => (
@@ -49,7 +49,7 @@ function SiteHeader({ pagePath }) {
             <a className="primary-link" key={path} href={path} aria-current={pagePath === path ? "page" : undefined}>{name}</a>
           ))}
           <a className="button header-cta" href="/enquire.html" aria-current={pagePath === "/enquire.html" ? "page" : undefined}>
-            Enquire now <span aria-hidden="true">↗</span>
+            Enquire now
           </a>
         </nav>
       </div>
@@ -90,7 +90,7 @@ function SiteFooter({ pagePath }) {
         </div>
         <div className="footer-bottom">
           <span>© 2026 Voyageon Tours</span>
-          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          <a href="#top">Back to top</a>
         </div>
       </div>
     </footer>

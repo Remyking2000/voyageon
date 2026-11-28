@@ -58,8 +58,8 @@ export const places = {
     ),
     next: (
       <div className="wrap destination-next" data-reveal="">
-        <a className="destination-link" href={destinationsPath}><span aria-hidden="true">←</span> All destinations</a>
-        <a className="button button-primary" href="/destinations/nairobi-national-park.html">Explore Nairobi National Park <span aria-hidden="true">↗</span></a>
+        <a className="destination-link" href={destinationsPath}>All destinations</a>
+        <a className="button button-primary" href="/destinations/nairobi-national-park.html">Explore Nairobi National Park</a>
       </div>
     ),
   },
@@ -117,8 +117,8 @@ export const places = {
     ),
     next: (
       <div className="wrap destination-next" data-reveal="">
-        <a className="destination-link" href={destinationsPath}><span aria-hidden="true">←</span> All destinations</a>
-        <a className="button button-primary" href="/destinations/maasai-mara.html">Explore Maasai Mara <span aria-hidden="true">↗</span></a>
+        <a className="destination-link" href={destinationsPath}>All destinations</a>
+        <a className="button button-primary" href="/destinations/maasai-mara.html">Explore Maasai Mara</a>
       </div>
     ),
   },
@@ -177,8 +177,8 @@ export const places = {
     ),
     next: (
       <div className="wrap destination-next" data-reveal="">
-        <a className="destination-link" href={destinationsPath}><span aria-hidden="true">←</span> All destinations</a>
-        <a className="button button-primary" href="/destinations/amboseli.html">Explore Amboseli <span aria-hidden="true">↗</span></a>
+        <a className="destination-link" href={destinationsPath}>All destinations</a>
+        <a className="button button-primary" href="/destinations/amboseli.html">Explore Amboseli</a>
       </div>
     ),
   },
@@ -238,8 +238,8 @@ export const places = {
     ),
     next: (
       <div className="wrap destination-next" data-reveal="">
-        <a className="destination-link" href={destinationsPath}><span aria-hidden="true">←</span> All destinations</a>
-        <a className="button button-primary" href="/destinations/kilifi.html">Explore Kilifi <span aria-hidden="true">↗</span></a>
+        <a className="destination-link" href={destinationsPath}>All destinations</a>
+        <a className="button button-primary" href="/destinations/kilifi.html">Explore Kilifi</a>
       </div>
     ),
   },
@@ -296,8 +296,8 @@ export const places = {
     ),
     next: (
       <div className="wrap destination-next" data-reveal="">
-        <a className="destination-link" href={destinationsPath}><span aria-hidden="true">←</span> All destinations</a>
-        <a className="button button-primary" href="/destinations/mombasa.html">Explore Mombasa <span aria-hidden="true">↗</span></a>
+        <a className="destination-link" href={destinationsPath}>All destinations</a>
+        <a className="button button-primary" href="/destinations/mombasa.html">Explore Mombasa</a>
       </div>
     ),
   },

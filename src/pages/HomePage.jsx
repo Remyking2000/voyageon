@@ -1,4 +1,3 @@
-import { destinationsPath } from "../destination-links.js";
 import Photo from "./Photo.jsx";
 import HomeHero from "./HomeHero.jsx";
 import KenyanCulture from "./KenyanCulture.jsx";
@@ -13,7 +12,7 @@ function JourneyScene({ id, region, title, copy, photo, alt, href, action, credi
           <p className="eyebrow">{region}</p>
           <h3 id={id + "-title"}>{title}</h3>
           <p>{copy}</p>
-          <a className="button journey-scene-button" href={href}>{action} <span aria-hidden="true">↗</span></a>
+          <a className="button journey-scene-button" href={href}>{action}</a>
           {credit}
         </div>
       </div>
@@ -28,7 +27,7 @@ function JourneyCard({ id, title, photo, copy, credit }) {
       <div className="journey-card-copy">
         <h3>{title}</h3>
         <p>{copy}</p>
-        <a className="destination-link" href={"/destinations/" + id + ".html"}>Explore {title} <span aria-hidden="true">↗</span></a>
+        <a className="destination-link" href={"/destinations/" + id + ".html"}>Explore {title}</a>
         {credit}
       </div>
     </article>
@@ -40,30 +39,22 @@ export default function HomePage() {
     <main id="main">
       <HomeHero />
 
-      <section className="journeys" id="journeys" aria-labelledby="journeys-title">
-        <div className="wrap">
-          <div className="section-heading" data-reveal="">
-            <div>
-              <p className="eyebrow">Destinations in Kenya</p>
-              <h2 id="journeys-title">Find your kind of <em>out there.</em></h2>
+      <section id="journeys" aria-label="Destinations in Kenya">
+        <article className="mara-feature" id="maasai-mara" aria-labelledby="maasai-mara-title">
+          <div className="wrap mara-feature-layout" data-reveal="">
+            <div className="mara-feature-caption">
+              <p className="eyebrow">Southwestern Kenya · Safari</p>
+              <h2 id="maasai-mara-title">Maasai <em>Mara</em></h2>
+              <p className="mara-feature-description">Set out at first light for the open plains and the bends of the Mara River.</p>
+              <a className="button mara-feature-link" href="/destinations/maasai-mara.html">
+                Explore Maasai Mara
+              </a>
             </div>
-            <p>
-              Follow wildlife across the savanna, spend a morning on safari just outside Nairobi, or make your way to the Indian Ocean.
-              <a className="destination-link" href={destinationsPath}>Browse all destinations <span aria-hidden="true">↗</span></a>
-            </p>
+            <div className="mara-feature-photo">
+              <img src="/photos/maasai-mara1.jpg" alt="A male lion standing in tall grass" width="1024" height="576" loading="lazy" decoding="async" />
+            </div>
           </div>
-        </div>
-
-        <JourneyScene
-          id="maasai-mara"
-          region="Southwestern Kenya · Safari"
-          title="Maasai Mara"
-          copy="Set out at first light for the open plains and the bends of the Mara River."
-          photo="/assets/mara-zebras-poster.jpg"
-          alt="Zebras grazing across the open Maasai Mara grasslands"
-          href="/destinations/maasai-mara.html"
-          action="Explore Maasai Mara"
-        />
+        </article>
 
         <div className="wrap journey-cards">
           <JourneyCard
@@ -121,19 +112,6 @@ export default function HomePage() {
       </section>
 
       <KenyanCulture />
-
-      <section className="approach" id="approach" aria-labelledby="approach-title">
-        <div className="wrap approach-inner" data-reveal="">
-          <div>
-            <p className="eyebrow">Our approach</p>
-            <h2 id="approach-title">Leave room<br />for the <em>unexpected.</em></h2>
-          </div>
-          <div className="approach-copy">
-            <p>Decide what you’d happily get up early for and what you’d like to linger over. A few well-chosen stops leave time for both.</p>
-            <a className="button button-primary" href="#journeys">Pick a starting point <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

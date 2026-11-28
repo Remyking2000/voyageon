@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { destinationsPath } from "../destination-links.js";
 
 const scenes = [
   {
@@ -168,7 +169,7 @@ export default function HomeHero() {
           </div>
           <div className="hero-intro">
             <p className="hero-copy hero-scene-copy" key={scene.file}>{scene.copy}</p>
-            <a className="button button-primary" href="#journeys">Explore journeys <span aria-hidden="true">↗</span></a>
+            <a className="button button-primary" href={destinationsPath}>Explore journeys</a>
           </div>
         </div>
       </div>

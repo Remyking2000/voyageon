@@ -143,7 +143,7 @@
 .enquiry-options.destination label:last-child { grid-column: 1 / -1; border-color: #df9974; }
 .enquiry-actions { display: flex; justify-content: center; align-items: center; gap: 20px; }
 .enquiry-actions button { font-family: inherit; cursor: pointer; min-height: 46px; }
-.enquiry-actions .button { min-width: 150px; justify-content: center; border-radius: 4px; }
+.enquiry-actions .button { min-width: 150px; }
 .enquiry-actions button[type=button] { background: none; color: var(--paper); border: 0; font-size: 1rem; }
 .enquiry-policy { text-decoration: underline; justify-self: start; }
 .traveller-counters {

@@ -175,8 +175,8 @@ export default function EnquiryPage() {
           {status === "invalid" && <p role="alert">Please check your email address and contact details.</p>}
           {status === "delivery-error" && <p role="alert">We couldn’t confirm delivery. Your answers are still here. Please try again.</p>}
           <div className="enquiry-actions">
-            {step > 0 && <button type="button" disabled={status === "sending"} onClick={() => move(step - 1)}>← Back</button>}
-            <button className="button button-primary" disabled={status === "sending" || datesIncomplete}>{step < contactStep ? "Continue →" : status === "sending" ? "Sending…" : "Send enquiry"}</button>
+            {step > 0 && <button type="button" disabled={status === "sending"} onClick={() => move(step - 1)}>Back</button>}
+            <button className="button button-primary" disabled={status === "sending" || datesIncomplete}>{step < contactStep ? "Continue" : status === "sending" ? "Sending…" : "Send enquiry"}</button>
           </div>
         </form>}
     </section>
