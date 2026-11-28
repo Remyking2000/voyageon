@@ -2,11 +2,11 @@ export default function PrivacyPage() {
   return (
     <main className="wrap policy" id="main">
     <h1>Privacy Policy</h1>
-    <p className="policy-intro">This policy explains how Voyageon Tours handles information when you visit this website or contact us through the Instagram account linked here.</p>
+    <p className="policy-intro">This policy explains how Voyageon Tours handles information when you visit this website or contact us about a trip.</p>
 
     <section aria-labelledby="website-data">
       <h2 id="website-data">Using the website</h2>
-      <p>You can browse this site without creating an account. The site has no booking, payment or enquiry forms and does not use first-party cookies or analytics scripts. A hosting provider may process technical information such as your IP address, requested page and browser details to deliver the site, diagnose problems and protect the service.</p>
+      <p>You can browse this site without creating an account. When you send a trip enquiry, we receive your travel preferences, group size and contact details by email and use them to plan your trip and reply. A hosting provider may process technical information such as your IP address, requested page and browser details to deliver the site, diagnose problems and protect the service.</p>
       <p>Your browser requests typefaces from Google Fonts. Google receives technical details such as your IP address and browser information to serve those files. See <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts’ privacy information</a>.</p>
     </section>
 

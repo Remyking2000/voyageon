@@ -13,6 +13,10 @@ export async function loadPage(pagePath) {
     const { default: Page, places } = await import("./pages/DestinationPage.jsx");
     return { Page, content: places[slug] };
   }
+  if (slug === "enquire") {
+    const { default: Page } = await import("./pages/EnquiryPage.jsx");
+    return { Page, standalone: true };
+  }
   if (destinations.some(place => place.path === pagePath)) {
     const { default: Page, guides } = await import("./pages/KenyaDestinationPage.jsx");
     return { Page, content: guides[slug] };
@@ -28,11 +32,15 @@ export async function loadPage(pagePath) {
   return { Page };
 }
 
-export default function App({ pagePath, Page, content }) {
-  useEffect(startSiteEffects, []);
+export default function App({ pagePath, Page, content, standalone = false }) {
+  useEffect(() => {
+    if (!standalone) return startSiteEffects();
+  }, [standalone]);
   useEffect(() => {
     window.dispatchEvent(new Event("voyageon:ready"));
   }, []);
+
+  if (standalone) return <Page content={content} />;
 
   return (
     <Layout pagePath={pagePath}>

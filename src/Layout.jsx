@@ -48,8 +48,8 @@ function SiteHeader({ pagePath }) {
           {primaryLinks.map(({ name, path }) => (
             <a className="primary-link" key={path} href={path} aria-current={pagePath === path ? "page" : undefined}>{name}</a>
           ))}
-          <a className="button header-cta" href={pagePath === "/index.html" ? "#journeys" : "/index.html#journeys"}>
-            Find your trip <span aria-hidden="true">↗</span>
+          <a className="button header-cta" href="/enquire.html" aria-current={pagePath === "/enquire.html" ? "page" : undefined}>
+            Enquire now <span aria-hidden="true">↗</span>
           </a>
         </nav>
       </div>
