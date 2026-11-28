@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { destinationGroups } from "../destination-links.js";
 import { places } from "./DestinationPage.jsx";
 import { guides } from "./kenya-guides.js";
@@ -46,9 +46,18 @@ export default function DestinationAtlas() {
   const [preview, setPreview] = useState(null);
   const [enlarged, setEnlarged] = useState(false);
   const card = useRef(null);
+  const hoverTimer = useRef(null);
   const active = preview ?? selected;
 
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+
+  function schedulePreview(place) {
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setPreview(place), 160);
+  }
+
   function select(place) {
+    clearTimeout(hoverTimer.current);
     setSelected(place);
     setPreview(null);
     if (window.matchMedia("(max-width: 760px)").matches) {
@@ -59,9 +68,16 @@ export default function DestinationAtlas() {
   return (
     <section className="atlas wrap" aria-labelledby="atlas-title">
       <header className="atlas-heading">
-        <div><p className="eyebrow">Destination atlas</p><h1 id="atlas-title">Explore <em>Kenya.</em></h1></div>
-        <p>Choose a place on the map to discover what’s there.</p>
+        <p className="eyebrow">Destination atlas</p>
+        <h1 id="atlas-title">Explore <em>Kenya.</em></h1>
       </header>
+      <label className="atlas-picker">Choose a destination
+        <select value={selected.slug} onChange={e => select(entries.find(place => place.slug === e.target.value))}>
+          {destinationGroups.map(group => <optgroup key={group.id} label={group.name}>
+            {group.places.map(place => <option key={place.slug} value={place.slug}>{place.name}</option>)}
+          </optgroup>)}
+        </select>
+      </label>
       <div className="atlas-spread">
         <div className="atlas-map">
           <div className={enlarged ? "atlas-viewport enlarged" : "atlas-viewport"}>
@@ -71,8 +87,10 @@ export default function DestinationAtlas() {
               <g key={place.slug} role="button" tabIndex="0" aria-label={place.name}
                 aria-pressed={selected.slug === place.slug} className={"atlas-pin" + (active.slug === place.slug ? " active" : "")}
                 transform={`translate(${place.x} ${place.y})`}
-                onPointerEnter={e => { if (e.pointerType === "mouse") setPreview(place); }}
-                onPointerLeave={() => setPreview(null)} onFocus={() => setPreview(place)} onBlur={() => setPreview(null)}
+                onPointerEnter={e => { if (e.pointerType === "mouse") schedulePreview(place); }}
+                onPointerLeave={e => { if (e.pointerType === "mouse") schedulePreview(null); }}
+                onFocus={() => { clearTimeout(hoverTimer.current); setPreview(place); }}
+                onBlur={() => { clearTimeout(hoverTimer.current); setPreview(null); }}
                 onClick={() => select(place)} onKeyDown={e => {
                   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(place); }
                 }}>
@@ -89,8 +107,8 @@ export default function DestinationAtlas() {
             {enlarged ? "Fit map" : "Enlarge map"}
           </button>
         </div>
-        <article className="atlas-card" ref={card} aria-label="Destination preview">
-          <img key={active.image} src={active.image} alt={active.alt} />
+        <article key={active.slug} className="atlas-card" ref={card} aria-label="Destination preview">
+          <img src={active.image} alt={active.alt} />
           <div className="atlas-card-copy">
             <p className="eyebrow">{active.region}</p>
             <h2>{active.name}</h2>
@@ -100,13 +118,6 @@ export default function DestinationAtlas() {
           </div>
         </article>
       </div>
-      <label className="atlas-picker">Choose a destination
-        <select value={selected.slug} onChange={e => select(entries.find(place => place.slug === e.target.value))}>
-          {destinationGroups.map(group => <optgroup key={group.id} label={group.name}>
-            {group.places.map(place => <option key={place.slug} value={place.slug}>{place.name}</option>)}
-          </optgroup>)}
-        </select>
-      </label>
     </section>
   );
 }
