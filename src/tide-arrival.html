@@ -12,7 +12,11 @@
     transition: opacity 400ms ease-out;
   }
   #tide-arrival[hidden] { display: none; }
+  .tide-pending #root { visibility: hidden; }
+  .tide-pending #tide-arrival { pointer-events: auto; }
   #tide-arrival.leaving { opacity: 0; }
+  #tide-arrival .load-retry { position: relative; z-index: 1; margin: 1rem; text-align: center; }
+  #tide-arrival .load-retry a { text-decoration: underline; }
   #tide-arrival .wordmark {
     position: relative;
     z-index: 1;
@@ -60,17 +64,32 @@
   }
   @keyframes tide-word { from { opacity: 0; transform: translateY(5px); } }
   @media (prefers-reduced-motion: reduce) {
-    #tide-arrival { display: none; }
+    #tide-arrival { transition: none; }
     #tide-arrival * { animation: none; }
   }
 </style>
-<div id="tide-arrival" hidden aria-hidden="true">
+<div id="tide-arrival" hidden>
   <span class="swell"></span><span class="swell near"></span>
-  <div class="wordmark"><img class="lion" src="/assets/voyageon-logo.jpg" width="500" height="500" alt="">Voyageon<small>Tours</small></div>
+  <div class="wordmark" aria-hidden="true"><img class="lion" src="/assets/voyageon-logo.jpg" width="500" height="500" alt="">Voyageon<small>Tours</small></div>
+  <p class="load-retry" hidden>The enquiry form is taking longer than expected. <a href="/enquire.html">Reload the form</a></p>
 </div>
 <script>
   (() => {
     const overlay = document.getElementById("tide-arrival");
+    if (document.body.hasAttribute("data-tide-required")) {
+      document.body.classList.add("tide-pending");
+      overlay.hidden = false;
+      const retry = overlay.querySelector(".load-retry");
+      const slowLoad = setTimeout(() => { retry.hidden = false; }, 15000);
+      window.addEventListener("voyageon:ready", () => {
+        clearTimeout(slowLoad);
+        retry.hidden = true;
+        document.body.classList.remove("tide-pending");
+        overlay.classList.add("leaving");
+        setTimeout(() => overlay.remove(), 420);
+      }, { once: true });
+      return;
+    }
     if (location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     try {
       if (sessionStorage.getItem("voyageon-arrival")) return;
