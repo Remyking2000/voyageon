@@ -76,28 +76,6 @@ export const collections = {
       </TripGuide>
     ),
   },
-  contact: {
-    intro: (
-      <TripIntro
-        titleId="collection-title"
-        title="Contact Us"
-        eyebrow="Voyageon Tours"
-        photo="/photos/Kilifi1.jpg"
-        alt="Sailboats on Kilifi Creek beside a palm-lined shore"
-        description="Have a trip in mind? Tell us where you’d like to go and when you plan to travel."
-        actionLabel="Get in touch"
-      />
-    ),
-    guide: (
-      <TripGuide titleId="collection-guide">
-        <h2 id="collection-guide">Message us on Instagram</h2>
-        <p>Share your travel dates, group size, and any places or experiences you’d like to include.</p>
-        <div className="collection-links">
-          <a className="button button-primary" href="https://www.instagram.com/voyageonstours/#">Message Voyageon Tours</a>
-        </div>
-      </TripGuide>
-    ),
-  },
   "coast": {
     intro: (
       <TripIntro

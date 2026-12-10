@@ -94,11 +94,6 @@ export default function EnquiryPage() {
       <input type={type} required value={q[key]} {...props} onChange={event => update({ [key]: event.target.value })} />
     </label>;
   }
-  const phoneText = q.phone.trim();
-  const phone = phoneText && parsePhoneNumber(phoneText, { defaultCountry: q.phoneCountry, extract: false });
-  const answers = { ...q, adults: Number(q.adults), teens: Number(q.teens), children: Number(q.children),
-    budgetUsd: q.budgetUndecided ? null : Number(q.budget),
-    first: q.first.trim(), last: q.last.trim(), email: q.email.trim(), phone: phone ? phone.formatInternational() : "" };
   const datesIncomplete = step === 1 && (
     (q.timing === timings[0] && !q.end) ||
     (q.timing === timings[1] && !q.months.length && !q.flexibleYear)
@@ -107,13 +102,24 @@ export default function EnquiryPage() {
     event.preventDefault();
     if (datesIncomplete) return;
     if (step < contactStep) return move(step + 1);
+    if (status === "sending") return;
+    const phoneText = q.phone.trim();
+    const phone = phoneText && parsePhoneNumber(phoneText, { defaultCountry: q.phoneCountry, extract: false });
     if (phoneText && !phone?.isPossible()) {
       setStatus("invalid-phone");
       event.currentTarget.querySelector("#enquiry-phone")?.focus();
       return;
     }
+    const answers = {
+      destination: q.destination, timing: q.timing,
+      ...(q.timing === timings[0] && { start: q.start, end: q.end }),
+      ...(q.timing === timings[1] && { months: q.months, flexibleYear: q.flexibleYear }),
+      party: q.party, adults: q.adults, teens: q.teens, children: q.children,
+      budgetUsd: q.budgetUndecided ? null : Number(q.budget),
+      first: q.first.trim(), last: q.last.trim(), email: q.email.trim(),
+      phone: phone ? phone.formatInternational() : "",
+    };
     if (!validEnquiry(answers)) return setStatus("invalid");
-    if (status === "sending") return;
     setStatus("sending");
     try {
       const response = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(answers) });
@@ -135,7 +141,7 @@ export default function EnquiryPage() {
     <section className="enquiry-panel" aria-labelledby="enquiry-title">
       <p className="eyebrow">Your Kenya trip {status !== "sent" && <> · Step {step + 1} of {stages.length}</>}</p>
       <h1 id="enquiry-title" ref={heading} tabIndex="-1">{status === "sent" ? "Your enquiry is on its way." : titles[step]}</h1>
-      {status === "sent" ? <p>Thank you, {answers.first}. We’ll reply to {answers.email} about your trip.</p> :
+      {status === "sent" ? <p>Thank you, {q.first.trim()}. We’ll reply to {q.email.trim()} about your trip.</p> :
         <form onSubmit={submit}>
           <fieldset key={step} disabled={status === "sending"} aria-labelledby="enquiry-title">
             {step === 0 && <Choices name="destination" options={destinationOptions} value={q.destination} onChange={destination => update({ destination })} />}

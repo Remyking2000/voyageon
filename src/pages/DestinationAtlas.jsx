@@ -3,7 +3,6 @@ import { destinationGroups } from "../destination-links.js";
 import { places } from "./DestinationPage.jsx";
 import { guides } from "./kenya-guides.js";
 import { guidePhotos } from "./kenya-guide-photos.js";
-import "./destination-atlas.css";
 
 // Representative latitude/longitude, short map label, and label offsets in map units.
 // Combined guides use a representative stop, such as Watamu or Lake Naivasha.
@@ -107,9 +106,9 @@ export default function DestinationAtlas() {
             {enlarged ? "Fit map" : "Enlarge map"}
           </button>
         </div>
-        <article key={active.slug} className="atlas-card" ref={card} aria-label="Destination preview">
-          <img src={active.image} alt={active.alt} />
-          <div className="atlas-card-copy">
+        <article className="atlas-card" ref={card} aria-label="Destination preview">
+          <img key={active.slug} src={active.image} alt={active.alt} />
+          <div key={active.slug + "-copy"} className="atlas-card-copy">
             <p className="eyebrow">{active.region}</p>
             <h2>{active.name}</h2>
             <p>{active.description}</p>

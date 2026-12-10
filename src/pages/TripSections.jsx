@@ -1,4 +1,4 @@
-export function TripIntro({ titleId, title, eyebrow, photo, alt, description, tagline, backHref, photoClass, credit, actionLabel }) {
+export function TripIntro({ titleId, title, eyebrow, photo, alt, description, tagline, backHref, photoClass, credit }) {
   const guideId = titleId === "destination-title" ? "guide-title" : "collection-guide";
 
   return (
@@ -12,7 +12,7 @@ export function TripIntro({ titleId, title, eyebrow, photo, alt, description, ta
         <div className="hero-bottom">
           <div className="trip-hero-links">
             <a className="button button-primary" href={"#" + guideId}>
-              {actionLabel ?? (backHref ? "What to experience" : "Explore the guide")}
+              {backHref ? "What to experience" : "Explore the guide"}
             </a>
             {backHref && <a className="destination-link" href={backHref}>All destinations</a>}
             {credit}

@@ -4,7 +4,7 @@ import { destinations, destinationsPath } from "./destination-links.js";
 import { startSiteEffects } from "./site-effects.js";
 
 const placeSlugs = new Set(["maasai-mara", "amboseli", "nairobi-national-park", "mombasa", "kilifi"]);
-const collectionSlugs = new Set(["destinations", "safari", "coast", "experiences", "our-approach", "contact"]);
+const collectionSlugs = new Set(["destinations", "safari", "coast", "experiences", "our-approach"]);
 
 export async function loadPage(pagePath) {
   const slug = pagePath === destinationsPath ? "destinations" : pagePath.split("/").at(-1).replace(/\.html$/, "");
@@ -16,6 +16,10 @@ export async function loadPage(pagePath) {
   if (slug === "enquire") {
     const { default: Page } = await import("./pages/EnquiryPage.jsx");
     return { Page, standalone: true };
+  }
+  if (slug === "contact") {
+    const { default: Page } = await import("./pages/ContactPage.jsx");
+    return { Page };
   }
   if (destinations.some(place => place.path === pagePath)) {
     const { default: Page, guides } = await import("./pages/KenyaDestinationPage.jsx");

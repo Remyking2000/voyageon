@@ -15,7 +15,7 @@
 .atlas-north { position: absolute; top: 1rem; left: 1rem; font: 600 .75rem var(--body); letter-spacing: .1em; }
 .atlas-card { scroll-margin-top: 80px; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .atlas-card { animation: atlas-preview-in 600ms ease-out; }
+  .atlas-card > * { animation: atlas-preview-in 600ms ease-out; }
 }
 @keyframes atlas-preview-in {
   from { opacity: 0; }

@@ -1,7 +1,5 @@
 import { destinations } from "./destination-links.js";
 
-export const inbox = "ycremy2000@gmail.com";
-export const subject = "Kenya trip enquiry | Voyageon Tours";
 export const undecided = "I haven’t decided yet";
 export const timings = ["I know my dates", "I have a rough idea", "Suggest dates for me"];
 export const parties = ["Solo", "Couple", "Family", "Friends"];
@@ -49,10 +47,18 @@ function travelWindow(q) {
 export function emailBody(q) {
   const dates = q.timing === timings[0] ? q.start + " to " + q.end : q.timing === timings[1] ? travelWindow(q) : q.timing;
   return [
-    "Destination: " + q.destination, "Travel timing: " + dates,
-    "Travelling as: " + q.party, `Adults: ${q.adults} · Teenagers: ${q.teens} · Children: ${q.children}`,
-    "Estimated group budget: " + (q.budgetUsd == null ? "Undecided" : "USD " + budgetFormat.format(q.budgetUsd)),
-    "", "Name: " + q.first + " " + q.last, "Email: " + q.email,
+    "New Kenya trip request",
+    "",
+    "Traveller",
+    "Name: " + q.first + " " + q.last,
+    "Email: " + q.email,
     ...(q.phone ? ["Phone: " + q.phone] : []),
+    "",
+    "Trip details",
+    "Destination: " + q.destination,
+    "Travel timing: " + dates,
+    "Travelling as: " + q.party,
+    `Adults: ${q.adults} · Teenagers: ${q.teens} · Children: ${q.children}`,
+    "Estimated group budget: " + (q.budgetUsd == null ? "Undecided" : "USD " + budgetFormat.format(q.budgetUsd)),
   ].join("\n");
 }
