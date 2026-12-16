@@ -6,8 +6,8 @@
     overflow: hidden;
     display: grid;
     place-items: center;
-    background: #173d44;
-    color: #f7ecd6;
+    background: var(--deep-slate, #111c21);
+    color: var(--paper, #fff8eb);
     pointer-events: none;
     transition: opacity 400ms ease-out;
   }
@@ -33,7 +33,6 @@
     filter: grayscale(1) contrast(2) invert(1);
     mix-blend-mode: screen;
   }
-  #tide-arrival .wordmark { mix-blend-mode: screen; }
   #tide-arrival small {
     display: block;
     margin-top: 1em;
@@ -46,14 +45,14 @@
     position: absolute;
     inset: auto -16% -20%;
     height: 49%;
-    background: #2c6769;
+    background: color-mix(in srgb, var(--deep-slate, #111c21), var(--paper, #fff8eb) 12%);
     border-radius: 50% 55% 0 0;
     rotate: -5deg;
     animation: tide-swell 2s ease-in-out both;
   }
   #tide-arrival .near {
     bottom: -29%;
-    background: #568c88;
+    background: color-mix(in srgb, var(--deep-slate, #111c21), var(--rust, #a3442b) 55%);
     rotate: 5deg;
     animation-delay: .12s;
   }

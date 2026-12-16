@@ -67,8 +67,7 @@ export default function DestinationAtlas() {
   return (
     <section className="atlas wrap" aria-labelledby="atlas-title">
       <header className="atlas-heading">
-        <p className="eyebrow">Destination atlas</p>
-        <h1 id="atlas-title">Explore <em>Kenya.</em></h1>
+        <h1 id="atlas-title">Explore Kenya</h1>
       </header>
       <label className="atlas-picker">Choose a destination
         <select value={selected.slug} onChange={e => select(entries.find(place => place.slug === e.target.value))}>

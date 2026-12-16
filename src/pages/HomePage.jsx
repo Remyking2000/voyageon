@@ -3,29 +3,12 @@ import HomeHero from "./HomeHero.jsx";
 import KenyanCulture from "./KenyanCulture.jsx";
 import { MombasaOldTownPhoto, MombasaOldTownCredit } from "./MombasaOldTownPhoto.jsx";
 
-function JourneyScene({ id, region, title, copy, photo, alt, href, action, credit }) {
-  return (
-    <article className="journey-scene" id={id} aria-labelledby={id + "-title"} data-reveal="">
-      <img className="journey-scene-photo" src={photo} alt={alt} loading="lazy" decoding="async" />
-      <div className="wrap journey-scene-content">
-        <div className="journey-scene-copy">
-          <p className="eyebrow">{region}</p>
-          <h3 id={id + "-title"}>{title}</h3>
-          <p>{copy}</p>
-          <a className="button journey-scene-button" href={href}>{action}</a>
-          {credit}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function JourneyCard({ id, title, photo, copy, credit }) {
+function JourneyCard({ id, title, photo, copy, credit, heading: Heading = "h2" }) {
   return (
     <article className="journey-card" id={id} data-reveal="">
       {photo}
       <div className="journey-card-copy">
-        <h3>{title}</h3>
+        <Heading>{title}</Heading>
         <p>{copy}</p>
         <a className="destination-link" href={"/destinations/" + id + ".html"}>Explore {title}</a>
         {credit}
@@ -39,7 +22,7 @@ export default function HomePage() {
     <main id="main">
       <HomeHero />
 
-      <section id="journeys" aria-label="Destinations in Kenya">
+      <section id="journeys" aria-label="Kenya safaris">
         <article className="mara-feature" id="maasai-mara" aria-labelledby="maasai-mara-title">
           <div className="wrap mara-feature-layout" data-reveal="">
             <div className="mara-feature-caption">
@@ -76,28 +59,18 @@ export default function HomePage() {
             }
           />
         </div>
+      </section>
 
-        <JourneyScene
-          id="kenyan-coast"
-          region="Kenya · Indian Ocean"
-          title="The Kenyan coast"
-          copy="Follow the shore from the carved balconies of Mombasa to the quiet waters of Kilifi Creek."
-          photo="/photos/commons/watamu-coast.jpg"
-          alt="Turquoise water and a tree-covered rocky islet off Watamu Beach"
-          href="/destinations/coast.html"
-          action="Explore the coast"
-          credit={
-            <small className="photo-credit">
-              Photo by <a href="https://commons.wikimedia.org/wiki/File:Watamu_beach.jpg">N Beenay</a> ·{" "}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Cropped for display
-            </small>
-          }
-        />
-
-        <div className="wrap journey-cards">
+      <section className="wrap coast-feature" id="kenyan-coast" aria-labelledby="kenyan-coast-title">
+        <div className="section-heading">
+          <h2 id="kenyan-coast-title">The Kenyan coast</h2>
+          <a className="button" href="/destinations/coast.html">Explore the coast</a>
+        </div>
+        <div className="journey-cards">
           <JourneyCard
             id="mombasa"
             title="Mombasa"
+            heading="h3"
             photo={<MombasaOldTownPhoto />}
             copy="Walk the lanes of Old Town, visit Fort Jesus and make time for a Swahili meal."
             credit={<MombasaOldTownCredit />}
@@ -105,6 +78,7 @@ export default function HomePage() {
           <JourneyCard
             id="kilifi"
             title="Kilifi"
+            heading="h3"
             photo={<Photo src="/photos/Kilifi1.jpg" alt="Sailboats on Kilifi Creek beside a palm-lined shore" loading="lazy" />}
             copy="Take a sunset sail on the creek, spend an afternoon on Bofa Beach or visit the Mnarani ruins."
           />

@@ -5,22 +5,18 @@ const scenes = [
   {
     name: "Wildlife",
     location: "Amboseli, Kenya",
-    title: "Go where the wild feels close.",
     copy: "Follow elephants across the grasslands and let the day unfold at their pace.",
     file: "amboseli-elephants",
   },
   {
     name: "Safari",
     location: "Maasai Mara, Kenya",
-    title: "Take the slow road.",
     copy: "Cross the open plains at an unhurried pace, with time to stop when wildlife appears.",
     file: "mara-zebras",
   },
   {
     name: "Balloon",
     location: "Cappadocia, Türkiye",
-    eyebrow: "Ballooning at sunrise",
-    title: "Rise with the morning.",
     copy: "Drift above the valleys as the first light reaches the horizon.",
     file: "hot-air-balloons",
     holdMs: 8200,
@@ -28,14 +24,12 @@ const scenes = [
   {
     name: "Coast",
     location: "Stone Town, Zanzibar",
-    title: "Follow the coast.",
     copy: "Watch boats rest on the water as the light fades over the Indian Ocean.",
     file: "stone-town-harbour",
   },
   {
     name: "Beach",
     location: "Zanzibar, Tanzania",
-    title: "Let the tide set the pace.",
     copy: "Leave time for white sand, clear water and an afternoon with nowhere else to be.",
     file: "zanzibar-beach",
   },
@@ -145,8 +139,7 @@ export default function HomeHero() {
       </div>
       <div className="wrap hero-inner">
         <div className="hero-heading">
-          <p className="eyebrow hero-label">{scene.eyebrow ?? "East African journeys"}</p>
-          <h1 id="hero-title"><span className="hero-scene-copy" key={scene.file}>{scene.title}</span></h1>
+          <h1 id="hero-title">Safaris and trips in Kenya</h1>
         </div>
         <div className="hero-bottom">
           <div className="hero-scene-navigation">
@@ -169,7 +162,7 @@ export default function HomeHero() {
           </div>
           <div className="hero-intro">
             <p className="hero-copy hero-scene-copy" key={scene.file}>{scene.copy}</p>
-            <a className="button button-primary" href={destinationsPath}>Explore journeys</a>
+            <a className="button button-primary" href={destinationsPath}>Browse destinations</a>
           </div>
         </div>
       </div>

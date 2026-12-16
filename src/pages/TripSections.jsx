@@ -6,7 +6,7 @@ export function TripIntro({ titleId, title, eyebrow, photo, alt, description, ta
       <img className={photoClass ? "hero-photo " + photoClass : "hero-photo"} src={photo} alt={alt} fetchPriority="high" />
       <div className="wrap hero-inner">
         <div className="hero-heading">
-          <p className="eyebrow hero-label">{eyebrow}</p>
+          {eyebrow && <p className="eyebrow hero-label">{eyebrow}</p>}
           <h1 id={titleId}>{title}</h1>
         </div>
         <div className="hero-bottom">

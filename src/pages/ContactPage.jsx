@@ -3,17 +3,16 @@ export default function ContactPage() {
     <main id="main" className="contact-main">
       <div className="wrap contact-layout">
         <section className="contact-content" aria-labelledby="contact-title">
-          <p className="eyebrow">Contact us</p>
-          <h1 id="contact-title">Let’s talk <em>Kenya.</em></h1>
-          <p className="contact-intro">Tell us where you’d love to go. We’ll help you put together a trip around what you want to see and how you like to travel.</p>
+          <h1 id="contact-title">Contact us</h1>
+          <p className="contact-intro">Contact Voyageon Tours about a safari, coastal holiday or other trip in Kenya.</p>
           <div className="contact-options">
             <section aria-labelledby="contact-trip">
-              <h2 id="contact-trip">Planning a trip?</h2>
+              <h2 id="contact-trip">Trip enquiries</h2>
               <p>Share your dates, group size and the places you have in mind.</p>
               <a className="button button-primary" href="/enquire.html">Start your enquiry</a>
             </section>
             <section aria-labelledby="contact-instagram">
-              <h2 id="contact-instagram">Have a question?</h2>
+              <h2 id="contact-instagram">General questions</h2>
               <a className="contact-social" href="https://www.instagram.com/voyageonstours/#">Message us on Instagram <span>@voyageonstours</span></a>
             </section>
           </div>
