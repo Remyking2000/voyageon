@@ -1,4 +1,5 @@
 import { destinationGroups, destinationsPath } from "./destination-links.js";
+import LiquidLink from "./pages/LiquidLink.jsx";
 
 const primaryLinks = [
   { name: "Safari", path: "/destinations/safari.html" },
@@ -48,9 +49,9 @@ function SiteHeader({ pagePath }) {
           {primaryLinks.map(({ name, path }) => (
             <a className="primary-link" key={path} href={path} aria-current={pagePath === path ? "page" : undefined}>{name}</a>
           ))}
-          <a className="button header-cta" href="/enquire.html" aria-current={pagePath === "/enquire.html" ? "page" : undefined}>
+          <LiquidLink className="header-cta" href="/enquire.html" aria-current={pagePath === "/enquire.html" ? "page" : undefined}>
             Enquire now
-          </a>
+          </LiquidLink>
         </nav>
       </div>
     </header>
