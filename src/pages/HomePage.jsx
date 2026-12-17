@@ -1,7 +1,7 @@
+import { LiquidLink } from "../LiquidButton.jsx";
 import Photo from "./Photo.jsx";
 import HomeHero from "./HomeHero.jsx";
 import KenyanCulture from "./KenyanCulture.jsx";
-import LiquidLink from "./LiquidLink.jsx";
 import { MombasaOldTownPhoto, MombasaOldTownCredit } from "./MombasaOldTownPhoto.jsx";
 
 function JourneyScene({ id, region, title, copy, photo, alt, href, action, credit }) {

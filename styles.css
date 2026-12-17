@@ -93,7 +93,7 @@ nav a:hover, .destination-options [aria-current="page"] { text-decoration: under
 .destination-option { padding-inline: 8px; border-radius: 6px; color: var(--muted); }
 .destination-option:is(:hover, [aria-current="page"]) { color: var(--paper); background: rgb(255 248 235 / .08); }
 .destination-options a:focus-visible { outline-offset: -2px; }
-.footer a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: .3em; }
+.footer a:hover { color: var(--paper); text-decoration: none; }
 :where(button) { border-radius: 10px; }
 :where(button, .button) { transition: translate .14s ease-out, box-shadow .14s ease-out; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 13px 18px; border: 1px solid transparent; border-radius: 10px; box-shadow: 0 3px 0 rgb(0 0 0 / .32); font-size: .875rem; font-weight: 700; line-height: 1.35; text-align: center; }
@@ -181,39 +181,42 @@ h2 em { color: #d4dedb; }
 .mara-feature-link { margin-top: 18px; border-color: var(--fill-color); }
 .liquid-button.button-primary:hover { background: var(--rust); }
 .liquid-button::before, .liquid-button-fill {
-  --surface: 119%;
-  --crest: calc(var(--surface) - 16%);
-  --trough: calc(var(--surface) + 15%);
+  --surface: 126%;
+  --crest: calc(var(--surface) - 24%);
+  --trough: calc(var(--surface) + 20%);
   position: absolute;
   inset: 0;
   background: var(--fill-color);
   clip-path: polygon(0 var(--surface), 24% var(--crest), 49% var(--surface), 75% var(--trough), 100% var(--surface), 100% 100%, 0 100%);
   clip-path: shape(
     from 0 var(--surface),
-    curve to 50% var(--surface) with 17% var(--crest) / 31% var(--crest),
-    curve to 100% var(--surface) with 68% var(--trough) / 83% var(--trough),
+    curve to 53% var(--surface) with 11% var(--crest) / 32% var(--crest),
+    curve to 100% var(--surface) with 72% var(--trough) / 89% var(--trough),
     line to 100% 100%, line to 0 100%, close
   );
-  transition: clip-path .95s cubic-bezier(.35, .08, .23, 1);
+  transition: clip-path .92s cubic-bezier(.4, .05, .24, 1);
   pointer-events: none;
 }
 .liquid-button::before {
   content: "";
-  opacity: .45;
+  opacity: .56;
   transform: scaleX(-1);
-  transition-duration: .78s;
+  transition-duration: .74s;
 }
+.liquid-button-label { display: contents; }
 .liquid-button-fill {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
   padding: inherit;
   color: var(--deep-slate);
 }
-.liquid-button:is(:hover, :focus-visible)::before,
-.liquid-button:is(:hover, :focus-visible) .liquid-button-fill {
-  --surface: -19%;
-  --crest: calc(var(--surface) + 15%);
-  --trough: calc(var(--surface) - 16%);
+.liquid-button:not(:disabled, :has(input:disabled)):is(:hover, :focus-visible, :has(input:focus-visible))::before,
+.liquid-button:not(:disabled, :has(input:disabled)):is(:hover, :focus-visible, :has(input:focus-visible)) .liquid-button-fill {
+  --surface: -25%;
+  --crest: calc(var(--surface) + 22%);
+  --trough: calc(var(--surface) - 24%);
 }
 @media (prefers-reduced-motion: reduce) {
   .liquid-button::before, .liquid-button-fill { transition: none; }
@@ -263,8 +266,41 @@ h2 em { color: #d4dedb; }
   .photo-frame::after { transition: opacity 450ms ease; }
   .photo-frame:hover img { transform: scale(1.06); }
 }
-.destination-link { display: inline-flex; align-items: center; gap: .65em; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: .28em; }
-.destination-link:hover { color: #f0b098; }
+.destination-link { font-size: .9rem; }
+:where(.destination-link, .culture-source, .contact-social, .contact-photo figcaption a, .enquiry-policy, .footer-nav a, .footer-bottom a) {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  text-decoration: none;
+}
+:where(.destination-link, .culture-source, .contact-social, .contact-photo figcaption a, .enquiry-policy, .footer-nav a, .footer-bottom a, .destination-source a, .gallery-grid figcaption a, .photo-credit a, .policy a) {
+  font-weight: 700;
+  text-decoration: none;
+}
+:where(.destination-link, .culture-source, .contact-social, .contact-photo figcaption a, .enquiry-policy, .footer-nav a, .footer-bottom a, .destination-source a, .gallery-grid figcaption a, .photo-credit a, .policy a)::before {
+  content: "→" / "";
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.8em;
+  block-size: 1.8em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--link-accent, #f0b098);
+  font: 400 .95em/1 var(--body);
+  vertical-align: middle;
+}
+:where(.destination-source a, .gallery-grid figcaption a, .photo-credit a, .policy a)::before {
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  margin-inline-end: .3em;
+  font-size: .8em;
+}
+:where(.destination-link, .culture-source, .contact-social, .contact-photo figcaption a, .enquiry-policy, .footer-nav a, .footer-bottom a):is(:hover, :focus-visible)::before {
+  background: var(--link-accent, #f0b098);
+  border-color: var(--link-accent, #f0b098);
+  color: var(--link-icon-on-fill, var(--deep-slate));
+}
 
 .culture { border-top: 1px solid var(--line); padding-block: clamp(36px, 6vw, 84px) clamp(56px, 8vw, 112px); }
 .culture-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 72px); }
@@ -275,7 +311,7 @@ h2 em { color: #d4dedb; }
 .culture-copy p { color: var(--muted); max-width: 56ch; }
 .culture-copy p + p { margin-top: 12px; }
 .culture-copy .destination-link { margin-top: 16px; }
-.culture-source { display: block; width: fit-content; margin-top: 12px; color: var(--muted); font-size: .82rem; text-decoration: underline; text-underline-offset: .23em; }
+.culture-source { display: flex; width: fit-content; margin-top: 12px; color: var(--muted); font-size: .82rem; }
 .culture-source:hover { color: var(--paper); }
 .culture-stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(26px, 5vw, 72px); row-gap: 24px; margin-top: clamp(32px, 6vw, 80px); }
 .culture-stories article { border-top: 1px solid var(--line); padding-top: 20px; }
@@ -295,7 +331,6 @@ h2 em { color: #d4dedb; }
 .guide-grid p, .destination-source, .gallery-grid small { color: var(--muted); }
 .guide-grid .destination-link { margin-top: 12px; }
 .destination-source { margin-top: 25px; font-size: .85rem; }
-.destination-source a, .gallery-grid figcaption a { text-decoration: underline; text-underline-offset: .2em; }
 .destination-gallery { background: var(--deep-slate); border-block: 1px solid var(--line); }
 .gallery-inner { padding-block: clamp(40px, 6vw, 84px); }
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: clamp(14px, 2.2vw, 32px); margin-top: 26px; }
@@ -326,7 +361,6 @@ h2 em { color: #d4dedb; }
 .footer-brand p { margin-top: 12px; color: var(--muted); }
 .footer-nav { display: grid; align-content: start; justify-items: start; gap: 8px; color: var(--muted); font-size: .9rem; }
 .footer-nav h2 { margin-bottom: 8px; color: var(--paper); font: 700 .75rem/1.4 var(--body); letter-spacing: .13em; text-transform: uppercase; }
-.footer-social { display: inline-flex; align-items: center; gap: 7px; }
 .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 .policy { max-width: 760px; padding-block: clamp(116px, 11vw, 160px) clamp(56px, 8vw, 110px); }
 .policy h1 { margin-bottom: 20px; font-size: clamp(3.6rem, 8vw, 6.35rem); }
@@ -334,7 +368,6 @@ h2 em { color: #d4dedb; }
 .policy section { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
 .policy h2 { margin-bottom: 12px; font-size: clamp(2rem, 4.4vw, 2.8rem); }
 .policy section p + p { margin-top: 12px; }
-.policy a { text-decoration: underline; text-underline-offset: .2em; }
 
 @keyframes hero-copy-enter {
   from { opacity: 0; transform: translateY(6px); }
@@ -436,4 +469,3 @@ h2 em { color: #d4dedb; }
 
 .nairobi-skyline { object-position: center top; }
 .photo-credit { display: block; margin-top: 8px; color: var(--muted); font-size: .75rem; line-height: 1.5; }
-.photo-credit a { text-decoration: underline; text-underline-offset: .2em; }

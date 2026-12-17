@@ -35,6 +35,8 @@
 .contact-options h2 { margin-bottom: .35rem; font-size: clamp(1.65rem, 2.2vw, 2.1rem); }
 .contact-options .button { margin-top: .9rem; }
 .contact-social {
+  --link-accent: #6f3724;
+  --link-icon-on-fill: var(--paper);
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -42,10 +44,8 @@
   min-height: 44px;
   color: #6f3724;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: .22em;
 }
-.contact-social span { color: #535345; font-size: .88rem; font-weight: 400; }
+.contact-social span { color: #535345; font-size: .88rem; }
 
 .contact-photo {
   position: relative;
@@ -76,8 +76,6 @@
   border-radius: 6px;
   background: var(--deep-slate);
   font-size: .875rem;
-  text-decoration: underline;
-  text-underline-offset: .22em;
 }
 
 @media (max-width: 820px) {

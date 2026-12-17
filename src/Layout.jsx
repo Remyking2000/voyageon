@@ -1,5 +1,5 @@
 import { destinationGroups, destinationsPath } from "./destination-links.js";
-import LiquidLink from "./pages/LiquidLink.jsx";
+import { LiquidButton, LiquidLink } from "./LiquidButton.jsx";
 
 const primaryLinks = [
   { name: "Safari", path: "/destinations/safari.html" },
@@ -17,10 +17,10 @@ function SiteHeader({ pagePath }) {
           <span className="brand-mark"><img src="/assets/voyageon-logo.jpg" alt="" width="500" height="500" /></span>
           <span>Voyageon Tours</span>
         </a>
-        <button className="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>
+        <LiquidButton className="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>
           <span className="menu-toggle-icon" aria-hidden="true"></span>
           <span>Menu</span>
-        </button>
+        </LiquidButton>
         <nav id="primary-nav" aria-label="Main navigation">
           <div className="destination-nav">
             <a className="primary-link" href={destinationsPath} aria-current={pagePath === destinationsPath ? "page" : undefined}>Destinations</a>
@@ -78,14 +78,7 @@ function SiteFooter({ pagePath }) {
           <nav className="footer-nav" aria-label="About Voyageon Tours">
             <h2>Voyageon Tours</h2>
             <a href="/destinations/our-approach.html" aria-current={pagePath === "/destinations/our-approach.html" ? "page" : undefined}>About Us</a>
-            <a className="footer-social" href="https://www.instagram.com/voyageonstours/#">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" focusable="false">
-                <rect x="3" y="3" width="18" height="18" rx="5"/>
-                <circle cx="12" cy="12" r="4"/>
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-              </svg>
-              <span>Instagram</span>
-            </a>
+            <a href="https://www.instagram.com/voyageonstours/#">Instagram</a>
             <a href="/privacy-policy.html" aria-current={pagePath === "/privacy-policy.html" ? "page" : undefined}>Privacy Policy</a>
           </nav>
         </div>

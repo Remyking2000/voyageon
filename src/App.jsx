@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import Layout from "./Layout.jsx";
 import { destinations, destinationsPath } from "./destination-links.js";
 import { startSiteEffects } from "./site-effects.js";
+import { startWheelScroll } from "./wheel-scroll.js";
 
 const placeSlugs = new Set(["maasai-mara", "amboseli", "nairobi-national-park", "mombasa", "kilifi"]);
 const collectionSlugs = new Set(["destinations", "safari", "coast", "experiences", "our-approach"]);
@@ -37,6 +38,7 @@ export async function loadPage(pagePath) {
 }
 
 export default function App({ pagePath, Page, content, standalone = false }) {
+  useEffect(startWheelScroll, []);
   useEffect(() => {
     if (!standalone) return startSiteEffects();
   }, [standalone]);

@@ -1,3 +1,4 @@
+import { LiquidLink } from "../LiquidButton.jsx";
 export function TripIntro({ titleId, title, eyebrow, photo, alt, description, tagline, backHref, photoClass, credit }) {
   const guideId = titleId === "destination-title" ? "guide-title" : "collection-guide";
 
@@ -11,9 +12,9 @@ export function TripIntro({ titleId, title, eyebrow, photo, alt, description, ta
         </div>
         <div className="hero-bottom">
           <div className="trip-hero-links">
-            <a className="button button-primary" href={"#" + guideId}>
+            <LiquidLink className="button-primary" href={"#" + guideId}>
               {backHref ? "What to experience" : "Explore the guide"}
-            </a>
+            </LiquidLink>
             {backHref && <a className="destination-link" href={backHref}>All destinations</a>}
             {credit}
           </div>

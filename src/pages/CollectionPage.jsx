@@ -1,3 +1,4 @@
+import { LiquidLink } from "../LiquidButton.jsx";
 import DestinationAtlas from "./DestinationAtlas.jsx";
 import Photo from "./Photo.jsx";
 import { destinationGroups, destinations, destinationsPath } from "../destination-links.js";
@@ -34,11 +35,11 @@ export const collections = {
                   <li key={place.path}><a className="destination-link" href={place.path}>{place.name}</a></li>
                 ))}
               </ul>
-              {path && <a className="button button-primary" href={path}>Explore {name.toLowerCase()}</a>}
+              {path && <LiquidLink className="button-primary" href={path}>Explore {name.toLowerCase()}</LiquidLink>}
             </article>
           ))}
         </div>
-        <a className="button button-primary directory-contact" href="/contact.html">Plan a route with us</a>
+        <LiquidLink className="button-primary directory-contact" href="/contact.html">Plan a route with us</LiquidLink>
       </TripGuide>
     ),
   },
@@ -120,7 +121,7 @@ export const collections = {
           <h2 id="collection-plan">Make room for both stops</h2>
           <div className="approach-copy">
             <p>If you have time for Mombasa and Kilifi, give the city a morning for heritage and food, then leave a slower day for the creek and beach. Plan water activities around local conditions and the tide.</p>
-            <a className="button button-primary" href={destinationsPath}>Browse all destinations</a>
+            <LiquidLink className="button-primary" href={destinationsPath}>Browse all destinations</LiquidLink>
           </div>
         </div>
       </section>
@@ -162,7 +163,7 @@ export const collections = {
           <h2 id="collection-plan">Contact Us</h2>
           <div className="approach-copy">
             <p>Tell us a little about the trip you want to take.</p>
-            <a className="button button-primary" href="/contact.html">Get in touch</a>
+            <LiquidLink className="button-primary" href="/contact.html">Get in touch</LiquidLink>
           </div>
         </div>
       </section>
@@ -212,7 +213,7 @@ export const collections = {
           <h2 id="collection-plan">Build the trip around your time</h2>
           <div className="approach-copy">
             <p>A morning in Nairobi fits into a city stay. If you have several days, choose a reserve to spend more time in so you can take drives at different times of day.</p>
-            <a className="button button-primary" href={destinationsPath}>Browse all destinations</a>
+            <LiquidLink className="button-primary" href={destinationsPath}>Browse all destinations</LiquidLink>
           </div>
         </div>
       </section>

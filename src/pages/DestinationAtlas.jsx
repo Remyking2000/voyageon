@@ -1,3 +1,4 @@
+import { LiquidButton, LiquidLink } from "../LiquidButton.jsx";
 import { useEffect, useRef, useState } from "react";
 import { destinationGroups } from "../destination-links.js";
 import { places } from "./DestinationPage.jsx";
@@ -102,9 +103,9 @@ export default function DestinationAtlas() {
           </svg>
           </div>
           <span className="atlas-north" aria-hidden="true">▲ N</span>
-          <button type="button" className="atlas-zoom" aria-pressed={enlarged} onClick={() => setEnlarged(!enlarged)}>
+          <LiquidButton type="button" className="atlas-zoom" aria-pressed={enlarged} onClick={() => setEnlarged(!enlarged)}>
             {enlarged ? "Fit map" : "Enlarge map"}
-          </button>
+          </LiquidButton>
         </div>
         <article className="atlas-card" ref={card} aria-label="Destination preview">
           <img key={active.slug} src={active.image} alt={active.alt} />
@@ -112,7 +113,7 @@ export default function DestinationAtlas() {
             <p className="eyebrow">{active.region}</p>
             <h2>{active.name}</h2>
             <p>{active.description}</p>
-            <a className="button button-primary" href={active.path} aria-label={`Explore ${active.name}`}>Explore destination</a>
+            <LiquidLink className="button-primary" href={active.path} aria-label={`Explore ${active.name}`}>Explore destination</LiquidLink>
             {active.credit}
           </div>
         </article>

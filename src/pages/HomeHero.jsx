@@ -1,6 +1,6 @@
+import { LiquidButton, LiquidLink } from "../LiquidButton.jsx";
 import { useEffect, useRef, useState } from "react";
 import { destinationsPath } from "../destination-links.js";
-import LiquidLink from "./LiquidLink.jsx";
 
 const scenes = [
   {
@@ -162,9 +162,9 @@ export default function HomeHero() {
               }}
             >
               {scenes.map((item, index) => (
-                <button type="button" key={item.file} aria-pressed={index === active} onClick={() => selectScene(index)}>
+                <LiquidButton type="button" key={item.file} aria-pressed={index === active} onClick={() => selectScene(index)}>
                   {item.name}
-                </button>
+                </LiquidButton>
               ))}
             </div>
           </div>

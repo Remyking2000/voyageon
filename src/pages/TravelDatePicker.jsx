@@ -1,3 +1,4 @@
+import { LiquidButton } from "../LiquidButton.jsx";
 import { useState } from "react";
 
 const monthFormat = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
@@ -15,9 +16,9 @@ function readableDay(key) {
 
 function PeriodControls({ unit, previous, next, lockPrevious, children }) {
   return <div className="date-period">
-    <button type="button" aria-label={"Previous " + unit} onClick={previous} disabled={lockPrevious}>‹</button>
+    <LiquidButton type="button" aria-label={"Previous " + unit} onClick={previous} disabled={lockPrevious}>‹</LiquidButton>
     <div aria-live="polite">{children}</div>
-    <button type="button" aria-label={"Next " + unit} onClick={next}>›</button>
+    <LiquidButton type="button" aria-label={"Next " + unit} onClick={next}>›</LiquidButton>
   </div>;
 }
 
@@ -30,11 +31,11 @@ function CalendarMonth({ month, today, start, end, onPick, following = false }) 
       const date = new Date(month.getFullYear(), month.getMonth(), i + 1);
       const key = dateKey(date);
       const selected = key === start || key === end;
-      return <button type="button" className="calendar-day" key={key} disabled={key < today}
+      return <LiquidButton type="button" className="calendar-day" key={key} disabled={key < today}
         style={i === 0 ? { gridColumnStart: firstWeekday + 1 } : undefined}
         aria-label={readableDay(key)} aria-pressed={selected}
         data-between={Boolean(end && key > start && key < end)}
-        onClick={() => onPick(key)}>{i + 1}</button>;
+        onClick={() => onPick(key)}>{i + 1}</LiquidButton>;
     })}
   </div>;
 }
@@ -78,16 +79,16 @@ export function ApproximateDates({ months, flexibleYear, onChange }) {
       <span>{year}</span>
     </PeriodControls>
     <div className="rough-months">
-      <button type="button" className="any-month" aria-label={"Any month in " + year} aria-pressed={flexibleYear === year}
-        onClick={() => onChange({ months: [], flexibleYear: flexibleYear === year ? null : year })}>Any month</button>
+      <LiquidButton type="button" className="any-month" aria-label={"Any month in " + year} aria-pressed={flexibleYear === year}
+        onClick={() => onChange({ months: [], flexibleYear: flexibleYear === year ? null : year })}>Any month</LiquidButton>
       {Array.from({ length: 12 - firstMonth }, (_, i) => {
         const date = new Date(year, firstMonth + i, 1);
         const key = dateKey(date).slice(0, 7);
         const selected = months.includes(key);
-        return <button type="button" aria-pressed={selected} key={key}
+        return <LiquidButton type="button" aria-pressed={selected} key={key}
           onClick={() => onChange({ months: selected ? months.filter(month => month !== key) : [...months, key].sort(), flexibleYear: null })}>
           {monthFormat.format(date)}
-        </button>;
+        </LiquidButton>;
       })}
     </div>
     <p className="date-instructions" aria-live="polite">{flexibleYear ? "Any month in " + flexibleYear : monthLabels.join(", ")}</p>

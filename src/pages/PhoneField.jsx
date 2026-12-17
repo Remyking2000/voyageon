@@ -1,3 +1,4 @@
+import { LiquidButton } from "../LiquidButton.jsx";
 import { useRef, useState } from "react";
 import { getCountries, getCountryCallingCode } from "libphonenumber-js/min";
 
@@ -39,13 +40,13 @@ export default function PhoneField({ country, value, invalid, onChange }) {
     }}>
       <label htmlFor="enquiry-phone">Phone number (optional)</label>
       <div className="enquiry-phone">
-        <button className="phone-country" type="button" ref={toggle} aria-expanded={open}
+        <LiquidButton className="phone-country" type="button" ref={toggle} aria-expanded={open}
           aria-controls={open ? "phone-country-picker" : undefined}
           aria-label={`Phone country or region, ${countryNames.of(country)} (${prefix})`}
           onClick={() => open ? closePicker() : setOpen(true)}>
           <span className="phone-flag" aria-hidden="true">{flag}</span>
           <span className="phone-chevron" aria-hidden="true">⌄</span>
-        </button>
+        </LiquidButton>
         {!value.trimStart().startsWith("+") && <span className="phone-prefix" aria-hidden="true">{prefix}</span>}
         <input id="enquiry-phone" type="tel" autoComplete="tel-national" maxLength={50} value={value}
           aria-invalid={invalid || undefined} aria-describedby={invalid ? "enquiry-phone-error" : undefined}
@@ -59,12 +60,12 @@ export default function PhoneField({ country, value, invalid, onChange }) {
           }} />
         {matches.length > 0 ? <ul className="phone-country-results" key={query}>
           {matches.map(item => <li key={item.code}>
-            <button type="button" aria-pressed={item.code === country} onClick={() => {
+            <LiquidButton type="button" aria-pressed={item.code === country} onClick={() => {
               onChange({ phoneCountry: item.code });
               closePicker();
             }}>
               <span>{item.name}</span><span>{item.prefix}</span>
-            </button>
+            </LiquidButton>
           </li>)}
         </ul> : <p role="status">No matching countries.</p>}
       </div>}

@@ -1,3 +1,4 @@
+import { LiquidButton, LiquidButtonContent, LiquidLink } from "../LiquidButton.jsx";
 import { useEffect, useRef, useState } from "react";
 import parsePhoneNumber from "libphonenumber-js/min";
 import { destinations } from "../destination-links.js";
@@ -16,16 +17,19 @@ const initial = { destination: "", timing: "", start: "", end: "", months: [], f
 
 function Choices({ options, value, onChange, name }) {
   return <div className={"enquiry-options " + name}>{options.map(option =>
-    <label key={option}><input type="radio" name={name} required checked={value === option} onChange={() => onChange(option)} />{option}</label>
+    <label className="liquid-button" key={option}>
+      <input type="radio" name={name} required checked={value === option} onChange={() => onChange(option)} />
+      <LiquidButtonContent>{option}</LiquidButtonContent>
+    </label>
   )}</div>;
 }
 
 function CounterControls({ decreaseLabel, increaseLabel, decrease, increase, children }) {
   return (
     <div className="counter-controls">
-      <button type="button" aria-label={decreaseLabel} disabled={!decrease} onClick={decrease}>−</button>
+      <LiquidButton type="button" aria-label={decreaseLabel} disabled={!decrease} onClick={decrease}>−</LiquidButton>
       {children}
-      <button type="button" aria-label={increaseLabel} disabled={!increase} onClick={increase}>+</button>
+      <LiquidButton type="button" aria-label={increaseLabel} disabled={!increase} onClick={increase}>+</LiquidButton>
     </div>
   );
 }
@@ -130,9 +134,9 @@ export default function EnquiryPage() {
     }
   }
   return <main id="main" className="enquiry-main">
-    <a className="enquiry-close" href="/index.html" aria-label="Close questionnaire and return to homepage">
+    <LiquidLink className="enquiry-close" href="/index.html" aria-label="Close questionnaire and return to homepage">
       <span aria-hidden="true">×</span>
-    </a>
+    </LiquidLink>
     <ol className="enquiry-rail" aria-label="Enquiry progress" style={{ "--progress": step / (stages.length - 1) }}>
       {stages.map((label, i) => <li key={label} aria-current={step === i ? "step" : undefined} className={i < step ? "complete" : undefined}>
         <span className="step-number">{i + 1}</span><span className="step-name">{label}</span>
@@ -164,8 +168,11 @@ export default function EnquiryPage() {
             {step === budgetStep && <div className="enquiry-budget">
               <BudgetCounter value={q.budget} disabled={q.budgetUndecided} onChange={budget => update({ budget })} />
               <div className="enquiry-options">
-                <label><input type="checkbox" checked={q.budgetUndecided}
-                  onChange={event => update({ budgetUndecided: event.target.checked })} />{undecided}</label>
+                <label className="liquid-button">
+                  <input type="checkbox" checked={q.budgetUndecided}
+                    onChange={event => update({ budgetUndecided: event.target.checked })} />
+                  <LiquidButtonContent>{undecided}</LiquidButtonContent>
+                </label>
               </div>
             </div>}
             {step === contactStep && <>
@@ -181,8 +188,8 @@ export default function EnquiryPage() {
           {status === "invalid" && <p role="alert">Please check your email address and contact details.</p>}
           {status === "delivery-error" && <p role="alert">We couldn’t confirm delivery. Your answers are still here. Please try again.</p>}
           <div className="enquiry-actions">
-            {step > 0 && <button type="button" disabled={status === "sending"} onClick={() => move(step - 1)}>Back</button>}
-            <button className="button button-primary" disabled={status === "sending" || datesIncomplete}>{step < contactStep ? "Continue" : status === "sending" ? "Sending…" : "Send enquiry"}</button>
+            {step > 0 && <LiquidButton type="button" disabled={status === "sending"} onClick={() => move(step - 1)}>Back</LiquidButton>}
+            <LiquidButton className="button button-primary" disabled={status === "sending" || datesIncomplete}>{step < contactStep ? "Continue" : status === "sending" ? "Sending…" : "Send enquiry"}</LiquidButton>
           </div>
         </form>}
     </section>
