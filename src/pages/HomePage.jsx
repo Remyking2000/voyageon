@@ -13,7 +13,7 @@ function JourneyScene({ id, region, title, copy, photo, alt, href, action, credi
           <p className="eyebrow">{region}</p>
           <h3 id={id + "-title"}>{title}</h3>
           <p>{copy}</p>
-          <a className="button journey-scene-button" href={href}>{action}</a>
+          <LiquidLink className="journey-scene-button" href={href}>{action}</LiquidLink>
           {credit}
         </div>
       </div>
