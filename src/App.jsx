@@ -22,6 +22,10 @@ export async function loadPage(pagePath) {
     const { default: Page } = await import("./pages/ContactPage.jsx");
     return { Page };
   }
+  if (slug === "photo-credits") {
+    const { default: Page } = await import("./pages/PhotoCreditsPage.jsx");
+    return { Page };
+  }
   if (destinations.some(place => place.path === pagePath)) {
     const { default: Page, guides } = await import("./pages/KenyaDestinationPage.jsx");
     return { Page, content: guides[slug] };

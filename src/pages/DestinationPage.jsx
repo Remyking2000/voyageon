@@ -1,7 +1,7 @@
 import { LiquidLink } from "../LiquidButton.jsx";
 import Photo from "./Photo.jsx";
 import { destinationsPath } from "../destination-links.js";
-import { MombasaOldTownPhoto, MombasaOldTownCredit } from "./MombasaOldTownPhoto.jsx";
+import { MombasaOldTownPhoto } from "./MombasaOldTownPhoto.jsx";
 import { TripIntro, TripGuide, TripGallery } from "./TripSections.jsx";
 
 export const places = {
@@ -52,7 +52,6 @@ export const places = {
           <Photo src="/photos/commons/amboseli-elephants.jpg" alt="Elephants with Kilimanjaro in the background" />
           <figcaption>
             Elephants beneath Kilimanjaro
-            <small><a href="https://commons.wikimedia.org/wiki/File:Elephants_and_mt_kilimanjaro.jpg">Amoghavarsha via Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and displayed cropped</small>
           </figcaption>
         </figure>
       </TripGallery>
@@ -111,7 +110,6 @@ export const places = {
           <Photo src="/photos/commons/kilifi-mnarani.jpg" alt="Stone remains at the Mnarani ruins near Kilifi" />
           <figcaption>
             Mnarani ruins
-            <small><a href="https://commons.wikimedia.org/wiki/File:Mnarani_Ruins.jpg">Macabe5387 via Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and displayed cropped</small>
           </figcaption>
         </figure>
       </TripGallery>
@@ -171,7 +169,6 @@ export const places = {
           <Photo src="/photos/commons/mara-migration.jpg" alt="Wildebeest crossing the Mara River" />
           <figcaption>
             The wildebeest migration
-            <small><a href="https://commons.wikimedia.org/wiki/File:Migration_Masai_Mara.jpg">VikramSathyanathan via Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and displayed cropped</small>
           </figcaption>
         </figure>
       </TripGallery>
@@ -225,14 +222,12 @@ export const places = {
         <figure>
           <MombasaOldTownPhoto />
           <figcaption>Swahili architecture in Mombasa Old Town
-            <MombasaOldTownCredit />
           </figcaption>
         </figure>
         <figure>
           <Photo src="/photos/commons/mombasa-fort-jesus.jpg" alt="Stone walls at Fort Jesus in Mombasa" />
           <figcaption>
             Fort Jesus
-            <small><a href="https://commons.wikimedia.org/wiki/File:Fort_jesus_mombasa.JPG">Alex Wafula via Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Resized and displayed cropped</small>
           </figcaption>
         </figure>
       </TripGallery>
@@ -256,7 +251,6 @@ export const places = {
         tagline="Open grassland on the edge of the capital."
         backHref={destinationsPath}
         photoClass="nairobi-skyline"
-        credit={<small className="photo-credit">Photo by <a href="https://commons.wikimedia.org/wiki/File:Nairobi_National_Park_(August_2025),_Zebra_and_city_skyline.jpg">Addshore</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and cropped for display</small>}
       />
     ),
     guide: (
@@ -284,13 +278,12 @@ export const places = {
         <figure>
           <Photo className="nairobi-skyline" src="/photos/commons/nairobi-zebra-skyline.jpg" alt="A zebra on the plains of Nairobi National Park with the city skyline behind it" />
           <figcaption>Zebra and the Nairobi skyline
-            <small className="photo-credit">Photo by <a href="https://commons.wikimedia.org/wiki/File:Nairobi_National_Park_(August_2025),_Zebra_and_city_skyline.jpg">Addshore</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and cropped for display</small></figcaption>
+          </figcaption>
         </figure>
         <figure>
           <Photo src="/photos/commons/nairobi-rhino.jpg" alt="A white rhinoceros in Nairobi National Park" />
           <figcaption>
             A white rhinoceros in the park
-            <small><a href="https://commons.wikimedia.org/wiki/File:Rhino%2C_Nairobi_National_Park.jpg">Michelle Juma via Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and displayed cropped</small>
           </figcaption>
         </figure>
       </TripGallery>

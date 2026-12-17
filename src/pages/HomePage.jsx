@@ -2,9 +2,9 @@ import { LiquidLink } from "../LiquidButton.jsx";
 import Photo from "./Photo.jsx";
 import HomeHero from "./HomeHero.jsx";
 import KenyanCulture from "./KenyanCulture.jsx";
-import { MombasaOldTownPhoto, MombasaOldTownCredit } from "./MombasaOldTownPhoto.jsx";
+import { MombasaOldTownPhoto } from "./MombasaOldTownPhoto.jsx";
 
-function JourneyScene({ id, region, title, copy, photo, alt, href, action, credit }) {
+function JourneyScene({ id, region, title, copy, photo, alt, href, action }) {
   return (
     <article className="journey-scene" id={id} aria-labelledby={id + "-title"} data-reveal="">
       <img className="journey-scene-photo" src={photo} alt={alt} loading="lazy" decoding="async" />
@@ -14,14 +14,13 @@ function JourneyScene({ id, region, title, copy, photo, alt, href, action, credi
           <h3 id={id + "-title"}>{title}</h3>
           <p>{copy}</p>
           <LiquidLink className="journey-scene-button" href={href}>{action}</LiquidLink>
-          {credit}
         </div>
       </div>
     </article>
   );
 }
 
-function JourneyCard({ id, title, photo, copy, credit }) {
+function JourneyCard({ id, title, photo, copy }) {
   return (
     <article className="journey-card" id={id} data-reveal="">
       {photo}
@@ -29,7 +28,6 @@ function JourneyCard({ id, title, photo, copy, credit }) {
         <h3>{title}</h3>
         <p>{copy}</p>
         <a className="destination-link" href={"/destinations/" + id + ".html"}>Explore {title}</a>
-        {credit}
       </div>
     </article>
   );
@@ -69,12 +67,6 @@ export default function HomePage() {
             title="Nairobi National Park"
             photo={<Photo className="nairobi-skyline" src="/photos/commons/nairobi-zebra-skyline.jpg" alt="A zebra on the plains with the Nairobi skyline behind it" loading="lazy" />}
             copy="Step out of the city for a morning game drive across open grassland."
-            credit={
-              <small className="photo-credit">
-                Photo by <a href="https://commons.wikimedia.org/wiki/File:Nairobi_National_Park_(August_2025),_Zebra_and_city_skyline.jpg">Addshore</a> ·{" "}
-                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and cropped for display
-              </small>
-            }
           />
         </div>
 
@@ -87,12 +79,6 @@ export default function HomePage() {
           alt="Turquoise water and a tree-covered rocky islet off Watamu Beach"
           href="/destinations/coast.html"
           action="Explore the coast"
-          credit={
-            <small className="photo-credit">
-              Photo by <a href="https://commons.wikimedia.org/wiki/File:Watamu_beach.jpg">N Beenay</a> ·{" "}
-              <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Cropped for display
-            </small>
-          }
         />
 
         <div className="wrap journey-cards">
@@ -101,7 +87,6 @@ export default function HomePage() {
             title="Mombasa"
             photo={<MombasaOldTownPhoto />}
             copy="Walk the lanes of Old Town, visit Fort Jesus and make time for a Swahili meal."
-            credit={<MombasaOldTownCredit />}
           />
           <JourneyCard
             id="kilifi"

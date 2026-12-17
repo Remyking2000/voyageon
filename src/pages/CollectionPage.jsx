@@ -2,7 +2,7 @@ import { LiquidLink } from "../LiquidButton.jsx";
 import DestinationAtlas from "./DestinationAtlas.jsx";
 import Photo from "./Photo.jsx";
 import { destinationGroups, destinations, destinationsPath } from "../destination-links.js";
-import { MombasaOldTownPhoto, MombasaOldTownCredit } from "./MombasaOldTownPhoto.jsx";
+import { MombasaOldTownPhoto } from "./MombasaOldTownPhoto.jsx";
 import { TripIntro, TripGuide } from "./TripSections.jsx";
 
 function MoreDestinations({ title, slugs }) {
@@ -85,12 +85,6 @@ export const collections = {
         eyebrow="Kenya’s Indian Ocean coast"
         photo="/photos/commons/watamu-coast.jpg"
         alt="Turquoise water and a tree-covered rocky islet off Watamu Beach, Kenya"
-        credit={
-          <small className="photo-credit">
-            Photo by <a href="https://commons.wikimedia.org/wiki/File:Watamu_beach.jpg">N Beenay</a> ·{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Cropped for display
-          </small>
-        }
         description="Follow Kenya’s Indian Ocean coast from Diani and Mombasa through Kilifi, Watamu and Malindi to Lamu’s Swahili Old Town."
       />
     ),
@@ -103,7 +97,6 @@ export const collections = {
             <h3>Mombasa</h3>
             <p>Explore Old Town on foot, visit Fort Jesus and leave time for Swahili food and the ocean.</p>
             <a className="destination-link" href="/destinations/mombasa.html">Explore Mombasa</a>
-            <MombasaOldTownCredit />
           </article>
           <article className="collection-card">
             <Photo src="/photos/Kilifi1.jpg" alt="Sailboats on Kilifi Creek beside a palm-lined shore" width="640" height="400" />
@@ -198,7 +191,6 @@ export const collections = {
           </article>
           <article className="collection-card">
             <Photo className="nairobi-skyline" src="/photos/commons/nairobi-zebra-skyline.jpg" alt="A zebra on the plains of Nairobi National Park with the city skyline behind it" width="1280" height="965" />
-            <small className="photo-credit">Photo by <a href="https://commons.wikimedia.org/wiki/File:Nairobi_National_Park_(August_2025),_Zebra_and_city_skyline.jpg">Addshore</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and cropped for display</small>
             <h3>Nairobi National Park</h3>
             <p>A morning game drive close to the city, with the skyline visible from the plains.</p>
             <a className="destination-link" href="/destinations/nairobi-national-park.html">Explore Nairobi National Park</a>

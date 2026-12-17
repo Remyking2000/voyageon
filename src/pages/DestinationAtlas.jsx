@@ -37,7 +37,6 @@ const entries = destinationGroups.flatMap(group => group.places.map(place => {
     region: intro?.eyebrow ?? guides[place.slug].region,
     description: intro?.description ?? guides[place.slug].description,
     image: intro?.photo ?? photo.file, alt: intro?.alt ?? photo.alt,
-    credit: intro?.credit ?? (photo && <small className="photo-credit"><a href={photo.source}>{photo.artist}</a> · <a href={photo.licenseUrl}>{photo.license}</a> · Cropped for display</small>),
   };
 }));
 
@@ -114,7 +113,6 @@ export default function DestinationAtlas() {
             <h2>{active.name}</h2>
             <p>{active.description}</p>
             <LiquidLink className="button-primary" href={active.path} aria-label={`Explore ${active.name}`}>Explore destination</LiquidLink>
-            {active.credit}
           </div>
         </article>
       </div>

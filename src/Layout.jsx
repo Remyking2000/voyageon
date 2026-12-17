@@ -80,6 +80,7 @@ function SiteFooter({ pagePath }) {
             <a href="/destinations/our-approach.html" aria-current={pagePath === "/destinations/our-approach.html" ? "page" : undefined}>About Us</a>
             <a href="https://www.instagram.com/voyageonstours/#">Instagram</a>
             <a href="/privacy-policy.html" aria-current={pagePath === "/privacy-policy.html" ? "page" : undefined}>Privacy Policy</a>
+            <a href="/photo-credits.html" aria-current={pagePath === "/photo-credits.html" ? "page" : undefined}>Photo credits</a>
           </nav>
         </div>
         <div className="footer-bottom">

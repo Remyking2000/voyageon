@@ -10,13 +10,3 @@ export function MombasaOldTownPhoto() {
     />
   );
 }
-
-export function MombasaOldTownCredit() {
-  return (
-    <small className="photo-credit">
-      Photo by <a href="https://commons.wikimedia.org/wiki/File:Architecture_of_Swahili_house_in_Old_Town_Mombasa.JPG">Zahra Abdulmajid</a>
-      {" · "}<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
-      {" · Resized and cropped for display"}
-    </small>
-  );
-}

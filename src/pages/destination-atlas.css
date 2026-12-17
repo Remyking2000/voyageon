@@ -26,7 +26,6 @@
 .atlas-card h2 { font-size: clamp(2.4rem, 3.8vw, 4rem); margin: .55rem 0 .8rem; }
 .atlas-card-copy > p:not(.eyebrow) { color: var(--muted); }
 .atlas-card .button { margin-top: 1.3rem; }
-.atlas-card .photo-credit { display: block; margin-top: .8rem; }
 .atlas-picker { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; color: var(--muted); }
 .atlas-picker select { max-width: 100%; min-height: 44px; padding: .5rem 1rem; background: var(--deep-slate); color: var(--paper); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
 @media (max-width: 760px) {

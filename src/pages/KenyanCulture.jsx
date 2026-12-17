@@ -44,10 +44,6 @@ export default function KenyanCulture() {
             height="960"
             loading="lazy"
           />
-          <figcaption className="photo-credit">
-            Photo by <a href="https://commons.wikimedia.org/wiki/File:Gede3.JPG">Maclemo</a> ·{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Resized for display
-          </figcaption>
         </figure>
         <div className="culture-copy">
           <h3>Gedi and the Indian Ocean trade</h3>

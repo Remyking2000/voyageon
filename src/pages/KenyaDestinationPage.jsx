@@ -19,12 +19,6 @@ export default function KenyaDestinationPage({ content }) {
         alt={photo.alt}
         description={description}
         backHref={destinationsPath}
-        credit={
-          <small className="photo-credit">
-            Photo by <a href={photo.source}>{photo.artist}</a> ·{" "}
-            <a href={photo.licenseUrl}>{photo.license}</a> · Cropped for display
-          </small>
-        }
       />
       <TripGuide titleId="guide-title">
         <h2 id="guide-title">What to see and do</h2>
