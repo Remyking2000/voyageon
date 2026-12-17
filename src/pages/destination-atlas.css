@@ -40,5 +40,5 @@
 @media (max-width: 760px) {
   .atlas-viewport { aspect-ratio: 680 / 650; }
   .atlas-viewport.enlarged svg { width: max(740px, 150%); }
-  .atlas-zoom.liquid-button { display: block; position: absolute; top: .5rem; right: .5rem; min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 8px; color: var(--paper); background: var(--deep-slate); font: 600 .8rem var(--body); }
+  .atlas-zoom.liquid-button { display: block; position: absolute; top: .5rem; right: .5rem; min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--line); color: var(--paper); background: var(--deep-slate); font: 600 .8rem var(--body); }
 }

@@ -38,7 +38,6 @@
   height: 46px;
   padding: 0;
   border: 1px solid #fff8eb88;
-  border-radius: 50%;
   background: #111c2159;
   font-size: 1.8rem;
   line-height: 1;
@@ -115,7 +114,6 @@
   min-height: 44px;
   padding: 8px;
   border: 0;
-  border-radius: 4px;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -134,7 +132,7 @@
 .enquiry-options.destination, .enquiry-options.timing { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .enquiry-options label {
   position: relative; display: grid; place-items: center; padding: 12px 10px; min-height: 50px;
-  background: #102025d9; border: 1px solid #ffffff23; border-radius: 5px;
+  background: #102025d9; border: 1px solid #ffffff23;
   font-size: .89rem; font-weight: 600; letter-spacing: .025em; cursor: pointer;
   transition: background .2s, color .2s;
 }
@@ -174,7 +172,6 @@
   height: 44px;
   padding: 0;
   border: 1px solid #efad87;
-  border-radius: 50%;
   background: transparent;
   color: var(--paper);
   font: inherit;
@@ -209,7 +206,6 @@
   color: inherit;
   font: inherit;
   border: 1px solid transparent;
-  border-radius: 5px;
   background: transparent;
   min-height: 44px;
   cursor: pointer;
