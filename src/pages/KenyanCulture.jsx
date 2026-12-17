@@ -32,6 +32,7 @@ export default function KenyanCulture() {
     <section className="wrap culture" id="kenyan-culture" aria-labelledby="culture-title">
       <div className="section-heading" data-reveal="">
         <h2 id="culture-title">Kenyan culture</h2>
+        <p>Follow the coast’s trading history, find something new to try at lunch, and get to know a few of Kenya’s languages and traditions.</p>
       </div>
 
       <article className="culture-feature" data-reveal="">

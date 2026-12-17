@@ -1,6 +1,6 @@
 import DestinationAtlas from "./DestinationAtlas.jsx";
 import Photo from "./Photo.jsx";
-import { destinationGroups, destinations } from "../destination-links.js";
+import { destinationGroups, destinations, destinationsPath } from "../destination-links.js";
 import { MombasaOldTownPhoto, MombasaOldTownCredit } from "./MombasaOldTownPhoto.jsx";
 import { TripIntro, TripGuide } from "./TripSections.jsx";
 
@@ -24,7 +24,7 @@ export const collections = {
     intro: <DestinationAtlas />,
     guide: (
       <TripGuide titleId="collection-guide">
-        <h2 id="collection-guide">Destinations by region</h2>
+        <h2 id="collection-guide">Where to go in Kenya</h2>
         <div className="collection-cards destination-directory">
           {destinationGroups.map(({ id, name, path, places }) => (
             <article className="collection-card" id={id} key={id}>
@@ -47,6 +47,7 @@ export const collections = {
       <TripIntro
         titleId="collection-title"
         title="Experiences"
+        eyebrow="Things to do in Kenya"
         photo="/assets/mara-zebras-poster.jpg"
         alt="Zebras in the Maasai Mara"
         description="Start with what you want to do, from an early game drive or sunrise balloon flight to an evening on Kilifi Creek."
@@ -54,7 +55,7 @@ export const collections = {
     ),
     guide: (
       <TripGuide titleId="collection-guide">
-        <h2 id="collection-guide">Things to do in Kenya</h2>
+        <h2 id="collection-guide">Ways to spend your days</h2>
         <div className="guide-grid">
           <div>
             <h3>Game drives</h3>
@@ -80,6 +81,7 @@ export const collections = {
       <TripIntro
         titleId="collection-title"
         title="The Kenyan coast"
+        eyebrow="Kenya’s Indian Ocean coast"
         photo="/photos/commons/watamu-coast.jpg"
         alt="Turquoise water and a tree-covered rocky islet off Watamu Beach, Kenya"
         credit={
@@ -112,6 +114,17 @@ export const collections = {
         <MoreDestinations title="More of the Kenyan coast" slugs={["diani", "watamu-malindi", "lamu"]} />
       </TripGuide>
     ),
+    plan: (
+      <section className="approach" aria-labelledby="collection-plan">
+        <div className="wrap approach-inner" data-reveal="">
+          <h2 id="collection-plan">Make room for both stops</h2>
+          <div className="approach-copy">
+            <p>If you have time for Mombasa and Kilifi, give the city a morning for heritage and food, then leave a slower day for the creek and beach. Plan water activities around local conditions and the tide.</p>
+            <a className="button button-primary" href={destinationsPath}>Browse all destinations</a>
+          </div>
+        </div>
+      </section>
+    ),
   },
   "our-approach": {
     intro: (
@@ -121,17 +134,38 @@ export const collections = {
         eyebrow="Voyageon Tours"
         photo="/photos/Maasai%20mara%202.jpg"
         alt="Sunset over the Mara from a hillside camp"
-        description="Voyageon Tours helps travellers plan wildlife safaris, coastal stays and cultural experiences across Kenya."
+        description="Start with the part of Kenya you most want to experience. Give it enough time, then decide which other stops fit the pace you want."
       />
     ),
     guide: (
       <TripGuide titleId="collection-guide">
-        <h2 id="collection-guide">How we help plan your trip</h2>
-        <div className="guide-copy">
-          <p>Share your travel dates, group size, budget and the places you’d like to visit. We’ll help you choose stops and decide how much time to spend in each one.</p>
-          <a className="button button-primary directory-contact" id="contact" href="/contact.html">Contact us</a>
+        <h2 id="collection-guide">How to shape your trip</h2>
+        <div className="guide-grid">
+          <div>
+            <h3>Start with a place</h3>
+            <p>Choose the experience you’d travel for, whether that’s wild mornings in the Mara, wildlife against Nairobi’s skyline, or time beside Kilifi Creek.</p>
+          </div>
+          <div>
+            <h3>Set a comfortable pace</h3>
+            <p>Think about when you like to start your day and how much time you want between outings. Allow space in your plans for travel, meals, and rest.</p>
+          </div>
+          <div>
+            <h3>Share what matters</h3>
+            <p>When you get in touch, tell us your travel dates, group size, places you’re interested in, and any practical needs so we know where to begin.</p>
+          </div>
         </div>
       </TripGuide>
+    ),
+    plan: (
+      <section className="approach" id="contact" aria-labelledby="collection-plan">
+        <div className="wrap approach-inner" data-reveal="">
+          <h2 id="collection-plan">Contact Us</h2>
+          <div className="approach-copy">
+            <p>Tell us a little about the trip you want to take.</p>
+            <a className="button button-primary" href="/contact.html">Get in touch</a>
+          </div>
+        </div>
+      </section>
     ),
   },
   "safari": {
@@ -139,6 +173,7 @@ export const collections = {
       <TripIntro
         titleId="collection-title"
         title="Kenya safaris"
+        eyebrow="Wildlife in Kenya"
         photo="/photos/maasai-mara1.jpg"
         alt="A lion standing in tall grass in the Maasai Mara"
         description="Start close to Nairobi or follow the wildlife farther afield, from the Maasai Mara and Amboseli to Tsavo, Lake Nakuru, Laikipia and Samburu."
@@ -171,6 +206,17 @@ export const collections = {
         <MoreDestinations title="More safari destinations" slugs={["tsavo", "nakuru", "nanyuki", "samburu"]} />
       </TripGuide>
     ),
+    plan: (
+      <section className="approach" aria-labelledby="collection-plan">
+        <div className="wrap approach-inner" data-reveal="">
+          <h2 id="collection-plan">Build the trip around your time</h2>
+          <div className="approach-copy">
+            <p>A morning in Nairobi fits into a city stay. If you have several days, choose a reserve to spend more time in so you can take drives at different times of day.</p>
+            <a className="button button-primary" href={destinationsPath}>Browse all destinations</a>
+          </div>
+        </div>
+      </section>
+    ),
   },
 };
 
@@ -179,6 +225,7 @@ export default function CollectionPage({ content }) {
     <main id="main">
       {content.intro}
       {content.guide}
+      {content.plan}
     </main>
   );
 }

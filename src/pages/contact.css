@@ -1,5 +1,5 @@
 .contact-main {
-  padding-block: var(--page-top) var(--section-space);
+  padding-block: clamp(105px, 10vw, 144px) clamp(36px, 6vw, 78px);
   background: var(--deep-slate);
 }
 
@@ -12,23 +12,27 @@
 
 .contact-content {
   padding: clamp(2rem, 5vw, 5rem);
-  background: var(--paper);
-  color: var(--deep-slate);
+  background: #f7ecd9;
+  color: #252b24;
 }
 
+.contact-content .eyebrow { color: #7a3e28; }
 .contact-content h1 {
-  margin-bottom: var(--heading-gap);
+  margin-block: .35rem .75rem;
+  font-size: clamp(3.4rem, 6.25vw, 6.15rem);
+  text-wrap: initial;
 }
-.contact-intro, .contact-options p { max-width: 39ch; color: var(--deep-slate); }
+.contact-content h1 em { color: #7a3e28; }
+.contact-intro, .contact-options p { max-width: 39ch; color: #4b4d41; }
 .contact-intro { font-size: clamp(1rem, 1.3vw, 1.15rem); }
 
 .contact-options { margin-top: clamp(1.4rem, 3vw, 2.65rem); }
 .contact-options section {
   padding-top: 1.15rem;
-  border-top: 1px solid var(--control-line);
+  border-top: 1px solid #d4c3aa;
 }
 .contact-options section + section { margin-top: 1.35rem; }
-.contact-options h2 { margin-bottom: var(--heading-gap); font-size: clamp(1.65rem, 2.2vw, 2.1rem); }
+.contact-options h2 { margin-bottom: .35rem; font-size: clamp(1.65rem, 2.2vw, 2.1rem); }
 .contact-options .button { margin-top: .9rem; }
 .contact-social {
   display: inline-flex;
@@ -36,18 +40,18 @@
   align-items: center;
   gap: .1rem .65rem;
   min-height: 44px;
-  color: var(--rust-dark);
+  color: #6f3724;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: .22em;
 }
-.contact-social span { color: var(--deep-slate); font-size: .88rem; font-weight: 400; }
+.contact-social span { color: #535345; font-size: .88rem; font-weight: 400; }
 
 .contact-photo {
   position: relative;
   margin: 0;
   min-height: 0;
-  background: var(--deep-slate);
+  background: #555e40;
 }
 .contact-photo img {
   position: absolute;

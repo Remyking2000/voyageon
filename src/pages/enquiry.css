@@ -26,7 +26,7 @@
 .enquiry-main::after {
   inset: 0;
   z-index: -1;
-  background: color-mix(in srgb, var(--deep-slate) 88%, transparent);
+  background: linear-gradient(150deg, #29261966, #19252287 48%, #0c171bed);
 }
 .enquiry-close {
   position: absolute;
@@ -36,9 +36,9 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border: 1px solid var(--control-line);
+  border: 1px solid #fff8eb88;
   border-radius: 50%;
-  background: var(--deep-slate);
+  background: #111c2159;
   font-size: 1.8rem;
   line-height: 1;
 }
@@ -59,21 +59,21 @@
   position: absolute;
   inset: calc(var(--dot) / 2) auto calc(var(--dot) / 2) calc(var(--dot) / 2 - 1px);
   width: 2px;
-  background: var(--line);
+  background: #a2b1ab66;
 }
-.enquiry-rail::after { background: var(--rust-light); transform: scaleY(var(--progress)); transform-origin: top; transition: transform .48s ease-in-out; }
+.enquiry-rail::after { background: #efad87; transform: scaleY(var(--progress)); transform-origin: top; transition: transform .48s ease-in-out; }
 .enquiry-rail li { display: flex; align-items: center; gap: 10px; font-size: .86rem; }
-.step-number { position: relative; z-index: 1; display: grid; place-items: center; width: var(--dot); height: var(--dot); border: 1px solid var(--control-line); border-radius: 50%; background: var(--slate); transition: background .35s, color .35s; }
-.enquiry-rail .complete .step-number { background: var(--rust); border-color: var(--rust-light); }
-.enquiry-rail [aria-current] .step-number { color: var(--deep-slate); background: var(--paper); }
+.step-number { position: relative; z-index: 1; display: grid; place-items: center; width: var(--dot); height: var(--dot); border: 1px solid #93a6a4; border-radius: 50%; background: var(--slate); transition: background .35s, color .35s, box-shadow .35s; }
+.enquiry-rail .complete .step-number { background: #614536; border-color: #efad87; }
+.enquiry-rail [aria-current] .step-number { color: var(--deep-slate); background: var(--paper); box-shadow: 0 0 0 4px #efad873b; }
 .enquiry-panel { min-width: 0; text-align: center; }
-.enquiry-panel h1 { scroll-margin-top: 24px; font-size: clamp(2.6rem, 5.5vw, 5.3rem); margin: .35rem 0 var(--heading-gap); }
+.enquiry-panel h1 { scroll-margin-top: 24px; font-size: clamp(2.6rem, 5.5vw, 5.3rem); margin: .22em 0 .55em; }
 .enquiry-panel form, .enquiry-panel fieldset { display: grid; gap: 20px; }
 .enquiry-panel fieldset { padding: 0; margin: 0; border: 0; min-width: 0; animation: enquiry-enter .32s ease-out; }
 @keyframes enquiry-enter { from { opacity: .3; transform: translateY(5px); } }
 .enquiry-field { display: grid; gap: 5px; text-align: left; min-width: 0; }
 .enquiry-field-wide { grid-column: 1 / -1; }
-.enquiry-field input { color: var(--paper); background: var(--deep-slate); font: inherit; border: 1px solid var(--control-line); border-radius: 5px; padding: 12px; width: 100%; min-width: 0; min-height: 48px; }
+.enquiry-field input { color: var(--paper); background: #192b30; font: inherit; border: 1px solid #879491; border-radius: 5px; padding: 12px; width: 100%; min-width: 0; min-height: 48px; }
 @font-face {
   font-family: "Voyageon Country Flags";
   src: url("country-flag-emoji-polyfill/dist/TwemojiCountryFlags.woff2") format("woff2");
@@ -83,8 +83,8 @@
   display: flex;
   align-items: center;
   min-width: 0;
-  background: var(--deep-slate);
-  border: 1px solid var(--control-line);
+  background: #192b30;
+  border: 1px solid #879491;
   border-radius: 5px;
 }
 .phone-country {
@@ -103,7 +103,7 @@
 .phone-flag { font: 1.35rem/1 "Voyageon Country Flags", sans-serif; }
 .phone-chevron { color: var(--muted); }
 .phone-country:focus-visible { outline-offset: -3px; }
-.phone-country-picker { padding: 8px; background: var(--slate); border: 1px solid var(--control-line); border-radius: 5px; }
+.phone-country-picker { padding: 8px; background: #14262d; border: 1px solid #879491; border-radius: 5px; }
 .phone-country-results { list-style: none; margin: 6px 0 0; padding: 0; max-height: min(230px, 35svh); overflow-y: auto; }
 .phone-country-results button {
   display: flex;
@@ -114,46 +114,45 @@
   min-height: 44px;
   padding: 8px;
   border: 0;
-  border-radius: var(--chip-radius);
+  border-radius: 4px;
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
-.phone-country-results button:is(:hover, [aria-pressed="true"]) { background: var(--soft-fill); }
+.phone-country-results button:is(:hover, [aria-pressed="true"]) { background: #30484a; }
 .phone-country-results button:focus-visible { outline-offset: -3px; }
 .phone-country-picker p { padding: 8px; color: var(--muted); }
 .phone-prefix { padding-left: 10px; white-space: nowrap; }
 .enquiry-phone input { flex: 1; border: 0; padding-inline: 8px; background: transparent; }
 .enquiry-phone input:focus-visible { outline-offset: -3px; }
-#enquiry-phone-error { color: var(--rust-light); font-size: .9rem; }
+#enquiry-phone-error { color: #ffd2ba; font-size: .9rem; }
 .enquiry-options, .enquiry-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
 .enquiry-options.destination, .enquiry-options.timing { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .enquiry-options label {
   position: relative; display: grid; place-items: center; padding: 12px 10px; min-height: 50px;
-  background: var(--deep-slate); border: 1px solid var(--line); border-radius: var(--chip-radius);
+  background: #102025d9; border: 1px solid #ffffff23; border-radius: 5px;
   font-size: .89rem; font-weight: 600; letter-spacing: .025em; cursor: pointer;
   transition: background .2s, color .2s;
 }
 .enquiry-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.enquiry-options label:hover { background: var(--soft-fill); }
+.enquiry-options label:hover { background: #30484a; }
 .enquiry-options label:has(:checked) { background: var(--paper); color: var(--deep-slate); }
 .enquiry-options label:has(:focus-visible) { outline: 2px solid var(--paper); outline-offset: 2px; }
-.enquiry-options.destination label:last-child { grid-column: 1 / -1; border-color: var(--control-line); }
+.enquiry-options.destination label:last-child { grid-column: 1 / -1; border-color: #df9974; }
 .enquiry-actions { display: flex; justify-content: center; align-items: center; gap: 20px; }
 .enquiry-actions button { font-family: inherit; cursor: pointer; min-height: 46px; }
 .enquiry-actions .button { min-width: 150px; }
-.enquiry-actions button[type=button] { background: transparent; color: var(--paper); border: 1px solid var(--control-line); padding-inline: 16px; }
-.enquiry-actions button[type=button]:enabled:hover { background: var(--soft-fill); }
+.enquiry-actions button[type=button] { background: none; color: var(--paper); border: 0; font-size: 1rem; }
 .enquiry-policy { text-decoration: underline; justify-self: start; }
 .traveller-counters {
   width: min(100%, 620px);
   margin-inline: auto;
   padding-inline: clamp(10px, 3vw, 26px);
-  border: 1px solid var(--line);
+  border: 1px solid #ffffff23;
   border-radius: 8px;
-  background: var(--deep-slate);
+  background: #102025dd;
 }
 .traveller-counter {
   display: flex;
@@ -173,7 +172,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--rust-light);
+  border: 1px solid #efad87;
   border-radius: 50%;
   background: transparent;
   color: var(--paper);
@@ -189,7 +188,7 @@
   min-height: 44px;
   padding-inline: 3px;
   border: 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #efad8780;
   background: transparent;
   color: var(--paper);
   font: inherit;
@@ -210,28 +209,28 @@
   color: inherit;
   font: inherit;
   border: 1px solid transparent;
-  border-radius: var(--chip-radius);
+  border-radius: 5px;
   background: transparent;
   min-height: 44px;
   cursor: pointer;
 }
-.date-period button { font-size: 1.65rem; background: var(--deep-slate); }
+.date-period button { font-size: 1.65rem; background: #102025d9; }
 .date-period button:disabled, .calendar-day:disabled { opacity: .48; cursor: default; }
 .calendar-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 4vw, 48px); }
 .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-content: start; gap: 3px; }
 .calendar-weekday { font-size: .74rem; padding-block: 6px; }
 .calendar-day { padding: 0; font-variant-numeric: tabular-nums; }
-.calendar-day[data-between="true"] { background: color-mix(in srgb, var(--rust) 50%, transparent); }
-.calendar-day:enabled:hover, .date-period button:enabled:hover, .rough-months button:hover { border-color: var(--rust-light); background: var(--soft-fill); }
+.calendar-day[data-between="true"] { background: #a3442b80; }
+.calendar-day:enabled:hover, .date-period button:enabled:hover, .rough-months button:hover { border-color: #efad87; background: #30484a; }
 .calendar-day[aria-pressed="true"], .rough-months button[aria-pressed="true"] { background: var(--paper); color: var(--deep-slate); }
 .date-summary { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-.date-summary span { padding: 6px 10px; background: var(--deep-slate); border-radius: 5px; font-size: .84rem; }
+.date-summary span { padding: 6px 10px; background: #102025d9; border-radius: 5px; font-size: .84rem; }
 .date-summary strong { margin-left: 4px; }
 .rough-months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.rough-months button { background: var(--deep-slate); border-color: var(--line); padding: 8px 4px; font-size: .87rem; }
-.rough-months .any-month { grid-column: 1 / -1; border-color: var(--control-line); }
+.rough-months button { background: #102025d9; border-color: #ffffff23; padding: 8px 4px; font-size: .87rem; }
+.rough-months .any-month { grid-column: 1 / -1; border-color: #df9974; }
 .rough-months + p { margin-top: 10px; }
-.enquiry-actions .button:disabled { background: var(--slate); color: var(--muted); cursor: default; }
+.enquiry-actions .button:disabled { background: #20373b; color: #d7ddd5; cursor: default; }
 @media (max-width: 800px) {
   .enquiry-rail { --dot: 30px; --pitch: 54px; }
   .step-name { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
