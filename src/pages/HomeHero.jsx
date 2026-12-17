@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { destinationsPath } from "../destination-links.js";
+import LiquidLink from "./LiquidLink.jsx";
 
 const scenes = [
   {
@@ -169,7 +170,7 @@ export default function HomeHero() {
           </div>
           <div className="hero-intro">
             <p className="hero-copy hero-scene-copy" key={scene.file}>{scene.copy}</p>
-            <a className="button button-primary" href={destinationsPath}>Explore journeys</a>
+            <LiquidLink className="button-primary" href={destinationsPath}>Explore journeys</LiquidLink>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import Photo from "./Photo.jsx";
 import HomeHero from "./HomeHero.jsx";
 import KenyanCulture from "./KenyanCulture.jsx";
+import LiquidLink from "./LiquidLink.jsx";
 import { MombasaOldTownPhoto, MombasaOldTownCredit } from "./MombasaOldTownPhoto.jsx";
 
 function JourneyScene({ id, region, title, copy, photo, alt, href, action, credit }) {
@@ -46,9 +47,9 @@ export default function HomePage() {
               <p className="eyebrow">Southwestern Kenya · Safari</p>
               <h2 id="maasai-mara-title">Maasai <em>Mara</em></h2>
               <p className="mara-feature-description">Set out at first light for the open plains and the bends of the Mara River.</p>
-              <a className="button mara-feature-link" href="/destinations/maasai-mara.html">
+              <LiquidLink className="mara-feature-link" href="/destinations/maasai-mara.html">
                 Explore Maasai Mara
-              </a>
+              </LiquidLink>
             </div>
             <div className="mara-feature-photo">
               <img src="/photos/maasai-mara1.jpg" alt="A male lion standing in tall grass" width="1024" height="576" loading="lazy" decoding="async" />
