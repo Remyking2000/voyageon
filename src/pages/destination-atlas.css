@@ -3,7 +3,7 @@
 .atlas-heading .eyebrow, .atlas-card .eyebrow { color: #e4bd89; }
 .atlas-heading h1 { font-size: clamp(3.3rem, 5.8vw, 6rem); margin-top: .35rem; }
 .atlas-heading h1 em { font-weight: inherit; color: #e1c9a3; }
-.atlas-spread { display: grid; grid-template-columns: 1.45fr 1fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--deep-slate); }
+.atlas-spread { display: grid; grid-template-columns: 1.45fr 1fr; border: 1px solid var(--line); overflow: hidden; background: var(--deep-slate); }
 .atlas-map { position: relative; display: grid; align-items: center; background: #22382f; }
 .atlas-map svg { display: block; width: 100%; }
 .atlas-pin { cursor: pointer; outline: none; }
@@ -21,7 +21,7 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
-.atlas-card > img { aspect-ratio: 16/9; object-fit: cover; border-radius: var(--photo-radius); }
+.atlas-card > img { aspect-ratio: 16/9; object-fit: cover; }
 .atlas-card-copy { padding: clamp(1.25rem, 2.6vw, 2.8rem); }
 .atlas-card h2 { font-size: clamp(2.4rem, 3.8vw, 4rem); margin: .55rem 0 .8rem; }
 .atlas-card-copy > p:not(.eyebrow) { color: var(--muted); }

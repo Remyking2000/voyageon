@@ -6,7 +6,6 @@
   --rust: #a3442b;
   --muted: #c2cdcd;
   --line: rgb(228 238 235 / .24);
-  --photo-radius: 14px;
   --display: "Instrument Serif", Georgia, serif;
   --body: "DM Sans", system-ui, sans-serif;
 }
@@ -243,9 +242,6 @@ h2 em { color: #d4dedb; }
 .journey-card p { color: var(--muted); max-width: 46ch; }
 .journey-card .destination-link { margin-top: 12px; }
 .photo-frame { position: relative; overflow: hidden; }
-.photo-frame:not(:where(a[href] *)):not(:has(a[href])), .mara-feature-photo {
-  border-radius: var(--photo-radius);
-}
 .photo-frame::after {
   content: "";
   position: absolute;
