@@ -1,4 +1,4 @@
-import { destinationGroups, destinationsPath } from "./destination-links.js";
+import { destinationGroups, destinations, destinationsPath } from "./destination-links.js";
 import { LiquidButton, LiquidLink } from "./LiquidButton.jsx";
 
 const primaryLinks = [
@@ -10,12 +10,14 @@ const primaryLinks = [
 ];
 
 function SiteHeader({ pagePath }) {
+  const place = destinations.find(item => item.path === pagePath);
+  const onPhoto = pagePath === "/index.html" || pagePath === "/experiences.html" || (pagePath.startsWith("/destinations/") && pagePath !== destinationsPath);
   return (
-    <header className="site-header">
+    <header className={onPhoto ? "site-header on-photo" : "site-header"}>
       <div className="wrap header-inner">
         <a className="brand" href={pagePath === "/index.html" ? "#top" : "/index.html#top"} aria-label="Voyageon Tours home">
           <span className="brand-mark"><img src="/assets/voyageon-logo.jpg" alt="" width="500" height="500" /></span>
-          <span>Voyageon Tours</span>
+          <span className="brand-name">Voyageon <small>Tours</small></span>
         </a>
         <LiquidButton className="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>
           <span className="menu-toggle-icon" aria-hidden="true"></span>
@@ -49,7 +51,7 @@ function SiteHeader({ pagePath }) {
           {primaryLinks.map(({ name, path }) => (
             <a className="primary-link" key={path} href={path} aria-current={pagePath === path ? "page" : undefined}>{name}</a>
           ))}
-          <LiquidLink className="header-cta" href="/enquire.html" aria-current={pagePath === "/enquire.html" ? "page" : undefined}>
+          <LiquidLink className="header-cta" href={place ? "/enquire.html?destination=" + place.slug : "/enquire.html"} aria-current={pagePath === "/enquire.html" ? "page" : undefined}>
             Enquire now
           </LiquidLink>
         </nav>
@@ -66,7 +68,7 @@ function SiteFooter({ pagePath }) {
           <div className="footer-brand">
             <a className="brand" href="/index.html">
               <span className="brand-mark"><img src="/assets/voyageon-logo.jpg" alt="" width="500" height="500" /></span>
-              <span>Voyageon Tours</span>
+              <span className="brand-name">Voyageon <small>Tours</small></span>
             </a>
             <p>Wildlife, coast and culture across Kenya.</p>
           </div>
@@ -78,13 +80,14 @@ function SiteFooter({ pagePath }) {
           <nav className="footer-nav" aria-label="About Voyageon Tours">
             <h2>Voyageon Tours</h2>
             <a href="/destinations/our-approach.html" aria-current={pagePath === "/destinations/our-approach.html" ? "page" : undefined}>About Us</a>
+            <a href="/contact.html">Contact us</a>
             <a href="https://www.instagram.com/voyageonstours/#">Instagram</a>
             <a href="/privacy-policy.html" aria-current={pagePath === "/privacy-policy.html" ? "page" : undefined}>Privacy Policy</a>
             <a href="/photo-credits.html" aria-current={pagePath === "/photo-credits.html" ? "page" : undefined}>Photo credits</a>
           </nav>
         </div>
         <div className="footer-bottom">
-          <span>© 2026 Voyageon Tours</span>
+          <span>© 2027 Voyageon Tours</span>
           <a href="#top">Back to top</a>
         </div>
       </div>

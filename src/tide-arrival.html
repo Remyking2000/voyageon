@@ -6,10 +6,10 @@
     overflow: hidden;
     display: grid;
     place-items: center;
-    background: #173d44;
-    color: #f7ecd6;
+    background: #f1e7d3;
+    color: #372d24;
     pointer-events: none;
-    transition: opacity 400ms ease-out;
+    transition: opacity 260ms ease-out;
   }
   #tide-arrival[hidden] { display: none; }
   .tide-pending #root { visibility: hidden; }
@@ -21,8 +21,9 @@
     position: relative;
     z-index: 1;
     text-align: center;
-    font: 400 clamp(3.3rem, 7vw, 6rem)/1 Georgia, serif;
-    letter-spacing: -.055em;
+    font: 400 clamp(2.25rem, 6vw, 6rem)/1 var(--display, Forum, serif);
+    text-transform: uppercase;
+    letter-spacing: .02em;
     animation: tide-word .8s ease-out both;
   }
   #tide-arrival .lion {
@@ -30,38 +31,18 @@
     width: clamp(64px, 8vw, 96px);
     height: auto;
     margin: 0 auto .22em;
-    filter: grayscale(1) contrast(2) invert(1);
-    mix-blend-mode: screen;
+    animation: lion-print .75s ease-in-out both;
   }
-  #tide-arrival .wordmark { mix-blend-mode: screen; }
+  #tide-arrival .wordmark { mix-blend-mode: multiply; }
   #tide-arrival small {
     display: block;
     margin-top: 1em;
     padding-left: .45em;
-    font: 500 .8rem/1.5 Arial, sans-serif;
+    font: 500 .8rem/1.5 var(--body, Inter, sans-serif);
     letter-spacing: .45em;
     text-transform: uppercase;
   }
-  #tide-arrival .swell {
-    position: absolute;
-    inset: auto -16% -20%;
-    height: 49%;
-    background: #2c6769;
-    border-radius: 50% 55% 0 0;
-    rotate: -5deg;
-    animation: tide-swell 2s ease-in-out both;
-  }
-  #tide-arrival .near {
-    bottom: -29%;
-    background: #568c88;
-    rotate: 5deg;
-    animation-delay: .12s;
-  }
-  @keyframes tide-swell {
-    from { translate: -4% 18%; }
-    55% { translate: 3% -8%; }
-    to { translate: 0 0; }
-  }
+  @keyframes lion-print { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
   @keyframes tide-word { from { opacity: 0; transform: translateY(5px); } }
   @media (prefers-reduced-motion: reduce) {
     #tide-arrival { transition: none; }
@@ -69,12 +50,12 @@
   }
 </style>
 <div id="tide-arrival" hidden>
-  <span class="swell"></span><span class="swell near"></span>
   <div class="wordmark" aria-hidden="true"><img class="lion" src="/assets/voyageon-logo.jpg" width="500" height="500" alt="">Voyageon<small>Tours</small></div>
   <p class="load-retry" hidden>The enquiry form is taking longer than expected. <a href="/enquire.html">Reload the form</a></p>
 </div>
 <script>
   (() => {
+    document.documentElement.classList.add("js");
     const overlay = document.getElementById("tide-arrival");
     if (document.body.hasAttribute("data-tide-required")) {
       document.body.classList.add("tide-pending");
@@ -86,7 +67,7 @@
         retry.hidden = true;
         document.body.classList.remove("tide-pending");
         overlay.classList.add("leaving");
-        setTimeout(() => overlay.remove(), 420);
+        setTimeout(() => overlay.remove(), 280);
       }, { once: true });
       return;
     }
@@ -95,16 +76,16 @@
       if (sessionStorage.getItem("voyageon-arrival")) return;
       sessionStorage.setItem("voyageon-arrival", "seen");
     } catch { /* Storage can be disabled in private browsing. */ }
-    overlay.hidden = false;
-    const started = performance.now();
+    const show = setTimeout(() => { overlay.hidden = false; }, 350);
     function dismiss() {
+      clearTimeout(show);
       overlay.classList.add("leaving");
-      setTimeout(() => overlay.remove(), 420);
+      setTimeout(() => overlay.remove(), 280);
     }
     const fallback = setTimeout(dismiss, 3000);
     window.addEventListener("voyageon:ready", () => {
       clearTimeout(fallback);
-      setTimeout(dismiss, Math.max(0, 1650 - (performance.now() - started)));
+      dismiss();
     }, { once: true });
     window.addEventListener("pagehide", () => overlay.remove(), { once: true });
   })();

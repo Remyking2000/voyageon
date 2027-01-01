@@ -1,79 +1,74 @@
 .enquiry-main {
+  --muted: #d4ded7;
+  --line: #ecf5ee4d;
+  --link-accent: #f6c69f;
+  --link-icon-on-fill: var(--deep-slate);
+  --surface-dark: #112720eb;
+  --form-width: clamp(58rem, 68vw, 84rem);
   position: relative;
   isolation: isolate;
-  overflow: clip;
   min-height: 100svh;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1000px);
-  gap: clamp(20px, 5vw, 80px);
-  justify-content: center;
-  align-content: center;
-  align-items: start;
-  padding: 84px 5vw 52px;
+  color: var(--paper);
   background: var(--deep-slate);
-}
-.enquiry-main::before, .enquiry-main::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
+  padding: clamp(2.2rem, 6svh, 5rem) var(--gutter) max(4rem, env(safe-area-inset-bottom));
+  color-scheme: dark;
+  text-align: center;
 }
 .enquiry-main::before {
-  inset: -54px;
-  z-index: -2;
-  background: url('/assets/mara-zebras-poster.jpg') center / cover;
-  filter: blur(22px);
-}
-.enquiry-main::after {
+  content: "";
+  position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(150deg, #29261966, #19252287 48%, #0c171bed);
+  background: linear-gradient(#10221fe6, #0c221cc4 50%, #0d211df7), url('/assets/mara-zebras-poster.jpg') center / cover;
 }
 .enquiry-close.liquid-button {
   position: absolute;
-  top: 20px;
-  right: clamp(14px, 5vw, 62px);
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(var(--gutter), env(safe-area-inset-right));
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: max(46px, 2.8rem);
+  height: max(46px, 2.8rem);
   padding: 0;
   border: 1px solid #fff8eb88;
-  background: #111c2159;
-  font-size: 1.8rem;
-  line-height: 1;
 }
-.enquiry-close:hover { background: var(--deep-slate); }
+.enquiry-close svg { width: 1.4rem; height: 1.4rem; }
 .enquiry-rail {
-  --dot: 34px;
-  --pitch: 68px;
-  position: sticky;
-  top: 24px;
+  width: min(100% - 7rem, var(--form-width));
+  margin: 0 auto clamp(2.5rem, 6svh, 5.5rem);
+  position: relative;
   display: grid;
-  gap: calc(var(--pitch) - var(--dot));
-  margin: 0;
+  grid-template-columns: repeat(5, minmax(0,1fr));
   padding: 0;
   list-style: none;
 }
 .enquiry-rail::before, .enquiry-rail::after {
   content: "";
   position: absolute;
-  inset: calc(var(--dot) / 2) auto calc(var(--dot) / 2) calc(var(--dot) / 2 - 1px);
-  width: 2px;
-  background: #a2b1ab66;
+  inset: 21px 10% auto;
+  height: 1px;
+  background: var(--line);
 }
-.enquiry-rail::after { background: #efad87; transform: scaleY(var(--progress)); transform-origin: top; transition: transform .48s ease-in-out; }
-.enquiry-rail li { display: flex; align-items: center; gap: 10px; font-size: .86rem; }
-.step-number { position: relative; z-index: 1; display: grid; place-items: center; width: var(--dot); height: var(--dot); border: 1px solid #93a6a4; border-radius: 50%; background: var(--slate); transition: background .35s, color .35s, box-shadow .35s; }
-.enquiry-rail .complete .step-number { background: #614536; border-color: #efad87; }
-.enquiry-rail [aria-current] .step-number { color: var(--deep-slate); background: var(--paper); box-shadow: 0 0 0 4px #efad873b; }
-.enquiry-panel { min-width: 0; text-align: center; }
-.enquiry-panel h1 { scroll-margin-top: 24px; font-size: clamp(2.6rem, 5.5vw, 5.3rem); margin: .22em 0 .55em; }
-.enquiry-panel form, .enquiry-panel fieldset { display: grid; gap: 20px; }
-.enquiry-panel fieldset { padding: 0; margin: 0; border: 0; min-width: 0; animation: enquiry-enter .32s ease-out; }
-@keyframes enquiry-enter { from { opacity: .3; transform: translateY(5px); } }
-.enquiry-field { display: grid; gap: 5px; text-align: left; min-width: 0; }
+.enquiry-rail::after { background: var(--link-accent); transform: scaleX(var(--progress)); transform-origin: left; transition: transform .48s ease-in-out; }
+.enquiry-rail li { display: grid; justify-items: center; font-size: clamp(.78rem, .69rem + .22vw, 1rem); }
+.enquiry-rail li > :is(span, button) { display: grid; justify-items: center; gap: .55rem; background: none; border: 0; padding: 0; }
+.step-number { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #93a6a4; border-radius: 50%; background: var(--deep-slate); transition: background .25s, color .25s; }
+.complete .step-number { border-color: var(--link-accent); color: var(--link-accent); }
+.complete button:hover .step-number, .enquiry-rail [aria-current] .step-number { color: var(--deep-slate); background: var(--paper); }
+.enquiry-rail [aria-current] .step-name { font-weight: 560; }
+.enquiry-panel { margin-inline: auto; max-width: var(--form-width); }
+.enquiry-panel .eyebrow { color: var(--link-accent); }
+.enquiry-panel h1 { font-size: clamp(2.1rem, 1.45rem + 2.2vw, 4.9rem); margin: .35em auto .72em; }
+.enquiry-panel h1:focus { outline: none; }
+.enquiry-panel form, .enquiry-panel fieldset { display: grid; gap: clamp(1.3rem, 2.3vw, 2.4rem); }
+.enquiry-panel fieldset { padding: 0; margin: 0; border: 0; min-width: 0; animation: enter .34s var(--ease); }
+.enquiry-panel fieldset > * { min-width: 0; }
+.travel-dates, .traveller-counters, .phone-country-picker { animation: enter .32s var(--ease); }
+.enquiry-field { display: grid; gap: .45rem; text-align: left; min-width: 0; }
 .enquiry-field-wide { grid-column: 1 / -1; }
-.enquiry-field input { color: var(--paper); background: #192b30; font: inherit; border: 1px solid #879491; border-radius: 5px; padding: 12px; width: 100%; min-width: 0; min-height: 48px; }
+.enquiry-field input { color: var(--paper); background: var(--surface-dark); font: inherit; border: 1px solid #879491; border-radius: 0; padding: .75rem; width: 100%; min-width: 0; min-height: 48px; }
+.enquiry-field input:focus-visible, .enquiry-phone:focus-within { outline: 2px solid var(--link-accent); outline-offset: 2px; }
+.enquiry-field input[aria-invalid="true"] { border-color: #ffd2ba; }
 @font-face {
   font-family: "Voyageon Country Flags";
   src: url("country-flag-emoji-polyfill/dist/TwemojiCountryFlags.woff2") format("woff2");
@@ -83,9 +78,9 @@
   display: flex;
   align-items: center;
   min-width: 0;
-  background: #192b30;
+  background: var(--surface-dark);
   border: 1px solid #879491;
-  border-radius: 5px;
+  border-radius: 0;
 }
 .phone-country {
   display: flex;
@@ -103,7 +98,7 @@
 .phone-flag { font: 1.35rem/1 "Voyageon Country Flags", sans-serif; }
 .phone-chevron { color: var(--muted); }
 .phone-country:focus-visible { outline-offset: -3px; }
-.phone-country-picker { padding: 8px; background: #14262d; border: 1px solid #879491; border-radius: 5px; }
+.phone-country-picker { padding: 8px; background: var(--surface-dark); border: 1px solid #879491; border-radius: 0; }
 .phone-country-results { list-style: none; margin: 6px 0 0; padding: 0; max-height: min(230px, 35svh); overflow-y: auto; }
 .phone-country-results button {
   display: flex;
@@ -126,14 +121,14 @@
 .phone-country-picker p { padding: 8px; color: var(--muted); }
 .phone-prefix { padding-left: 10px; white-space: nowrap; }
 .enquiry-phone input { flex: 1; border: 0; padding-inline: 8px; background: transparent; }
-.enquiry-phone input:focus-visible { outline-offset: -3px; }
+.enquiry-phone input:focus-visible { outline: none; }
 #enquiry-phone-error { color: #ffd2ba; font-size: .9rem; }
 .enquiry-options, .enquiry-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
 .enquiry-options.destination, .enquiry-options.timing { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .enquiry-options label {
-  position: relative; display: grid; place-items: center; padding: 12px 10px; min-height: 50px;
-  background: #102025d9; border: 1px solid #ffffff23;
-  font-size: .89rem; font-weight: 600; letter-spacing: .025em; cursor: pointer;
+  position: relative; display: grid; place-items: center; padding: 12px 10px; min-height: clamp(54px, 3.9vw, 78px);
+  background: var(--surface-dark); border: 1px solid #ffffff61;
+  font-size: clamp(.9rem, .72rem + .3vw, 1.14rem); font-weight: 440; letter-spacing: .012em; cursor: pointer;
   transition: background .2s, color .2s;
 }
 .enquiry-options input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -144,14 +139,14 @@
 .enquiry-actions button { font-family: inherit; cursor: pointer; min-height: 46px; }
 .enquiry-actions .button { min-width: 150px; }
 .enquiry-actions button[type=button] { background: none; color: var(--paper); border: 0; font-size: 1rem; }
-.enquiry-policy { justify-self: start; }
+.enquiry-policy { justify-self: center; }
 .traveller-counters {
-  width: min(100%, 620px);
+  width: min(100%, 40rem);
   margin-inline: auto;
   padding-inline: clamp(10px, 3vw, 26px);
-  border: 1px solid #ffffff23;
-  border-radius: 8px;
-  background: #102025dd;
+  border: 1px solid #ffffff61;
+  border-radius: 0;
+  background: var(--surface-dark);
 }
 .traveller-counter {
   display: flex;
@@ -161,7 +156,7 @@
   padding-block: 14px;
 }
 .traveller-counter + .traveller-counter { border-top: 1px solid var(--line); }
-.traveller-counter-label { text-align: left; font-weight: 600; }
+.traveller-counter-label { text-align: left; font-weight: 440; }
 .traveller-counter-label small { display: block; color: var(--muted); font-size: .82rem; font-weight: 400; }
 .counter-controls { display: flex; align-items: center; gap: clamp(4px, 1.5vw, 14px); flex: none; }
 .counter-controls output { min-width: 3ch; font-variant-numeric: tabular-nums; }
@@ -171,7 +166,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid #efad87;
+  border: 1px solid var(--link-accent);
   background: transparent;
   color: var(--paper);
   font: inherit;
@@ -181,7 +176,7 @@
 .counter-controls button:disabled { opacity: .48; cursor: default; }
 .budget-counter .counter-controls input {
   appearance: textfield;
-  width: 7ch;
+  width: 9ch;
   min-height: 44px;
   padding-inline: 3px;
   border: 0;
@@ -194,14 +189,14 @@
 }
 .budget-counter input::-webkit-inner-spin-button,
 .budget-counter input::-webkit-outer-spin-button { appearance: none; margin: 0; }
-.enquiry-budget { display: grid; gap: 12px; width: min(100%, 620px); margin-inline: auto; }
+.enquiry-budget { display: grid; gap: 12px; width: min(100%, 40rem); margin-inline: auto; }
 .enquiry-budget .enquiry-options { grid-template-columns: minmax(0, 1fr); }
 .enquiry-budget input:disabled { opacity: .6; }
-.travel-dates { width: min(100%, 780px); margin-inline: auto; }
+.travel-dates { width: min(100%, 56rem); margin-inline: auto; padding: clamp(.8rem, 1.8vw, 1.6rem) clamp(4px, 1.2vw, 1.2rem); background: #0f221dd6; border: 1px solid var(--line); }
 .date-instructions { color: var(--paper); font-size: .95rem; overflow-wrap: anywhere; }
 .date-instructions:empty { display: none; }
 .date-period { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; margin-block: 12px; }
-.date-period > div { display: flex; justify-content: space-around; gap: 12px; font: 400 clamp(1.25rem, 3vw, 2rem)/1.1 var(--display); }
+.date-period > div { text-transform: uppercase; display: flex; justify-content: space-around; gap: 12px; font: 400 clamp(1.25rem, 3vw, 2rem)/1.1 var(--display); }
 .date-period button, .calendar-day, .rough-months button {
   color: inherit;
   font: inherit;
@@ -210,39 +205,77 @@
   min-height: 44px;
   cursor: pointer;
 }
-.date-period button { font-size: 1.65rem; background: #102025d9; }
+.date-period button { padding: 0; font-size: 1.65rem; background: var(--surface-dark); }
 .date-period button:disabled, .calendar-day:disabled { opacity: .48; cursor: default; }
 .calendar-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 4vw, 48px); }
 .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-content: start; gap: 3px; }
-.calendar-weekday { font-size: .74rem; padding-block: 6px; }
+.calendar-weekday { font-size: .8rem; padding-block: 6px; }
 .calendar-day { padding: 0; font-variant-numeric: tabular-nums; }
-.calendar-day[data-between="true"] { background: #a3442b80; }
+.calendar-day[data-between="true"] { background: #88452a; }
 .calendar-day[aria-pressed="true"], .rough-months button[aria-pressed="true"] { background: var(--paper); color: var(--deep-slate); }
 .date-summary { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-.date-summary span { padding: 6px 10px; background: #102025d9; border-radius: 5px; font-size: .84rem; }
+.date-summary span { padding: 6px 10px; background: var(--surface-dark); border-radius: 0; font-size: .84rem; }
 .date-summary strong { margin-left: 4px; }
 .rough-months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.rough-months button { background: #102025d9; border-color: #ffffff23; padding: 8px 4px; font-size: .87rem; }
+.rough-months button { background: var(--surface-dark); border-color: #ffffff61; padding: 8px 4px; font-size: clamp(.89rem, .7rem + .25vw, 1.1rem); }
 .rough-months .any-month { grid-column: 1 / -1; border-color: #df9974; }
 .rough-months + p { margin-top: 10px; }
-.enquiry-actions .button:disabled { background: #20373b; color: #d7ddd5; cursor: default; }
-@media (max-width: 800px) {
-  .enquiry-rail { --dot: 30px; --pitch: 54px; }
+.enquiry-actions .button:disabled { background: #293c36; color: #c1cec8; border-color: var(--line); cursor: default; }
+
+.enquiry-panel .enquiry-fields, .enquiry-options.party {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+  gap: 1rem;
+}
+.enquiry-panel .enquiry-fields { font-size: max(1rem, .95em); }
+.enquiry-actions button[type=button] { padding-inline: 1rem; }
+.enquiry-panel [role="alert"] a { text-decoration: underline; text-underline-offset: .22em; }
+.enquiry-panel [role="alert"] { color: #ffe4d2; }
+.calendar-day:focus-visible { outline-offset: -2px; }
+.enquiry-field input::placeholder { color: #d3dbd8; }
+.enquiry-phone { position: relative; }
+.phone-country-results button { font-size: 1rem; }
+.phone-country-results button[aria-pressed="true"] { border-left: 3px solid var(--link-accent); }
+.enquiry-options label:has(:checked) { box-shadow: inset 0 -3px var(--rust); }
+.enquiry-options label:has(:checked) .liquid-button-fill,
+.calendar-day[aria-pressed="true"] .liquid-button-fill,
+.rough-months button[aria-pressed="true"] .liquid-button-fill { background: var(--paper); }
+.enquiry-options label:has(:checked)::before { background: var(--paper); }
+.enquiry-options label:has(:checked) .liquid-button-fill { box-shadow: inset 0 -3px var(--rust); }
+@media (max-width: 760px) {
+  .enquiry-main { padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-left), env(safe-area-inset-right)) 2rem; }
+  .enquiry-rail { width: min(100% - 3.6rem, 26rem); margin: 0 auto 2.1rem; }
   .step-name { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-}
-@media (max-width: 600px) {
-  .budget-counter { flex-direction: column; gap: 12px; }
-  .budget-counter .traveller-counter-label { text-align: center; }
-  .enquiry-main { padding: 78px 14px 48px; gap: 12px; }
-  .enquiry-panel h1 { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+  .enquiry-close.liquid-button { right: 1rem; }
   .enquiry-options.destination { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .enquiry-options.timing, .enquiry-fields { grid-template-columns: 1fr; }
-  .enquiry-options { gap: 6px; }
-  .enquiry-options label { font-size: .85rem; padding: 8px 6px; }
-  .calendar-months { grid-template-columns: minmax(0, 1fr); }
+  .enquiry-options.timing, .enquiry-panel .enquiry-fields, .calendar-months { grid-template-columns: 1fr; }
+  .enquiry-panel .enquiry-options { gap: .5rem; }
+  .enquiry-options label { font-size: .89rem; padding: .625rem .4rem; }
   .calendar-following { display: none; }
+  .calendar-grid { gap: 1px; }
+  .budget-counter { flex-direction: column; gap: .75rem; }
+  .budget-counter .traveller-counter-label { text-align: center; }
+  .enquiry-actions { gap: .65rem; }
+  .enquiry-panel form:has(.destination, .travel-dates) .enquiry-actions {
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    margin-inline: -1rem;
+    padding: .85rem 1rem max(.85rem, env(safe-area-inset-bottom));
+    background: var(--deep-slate);
+    border-top: 1px solid var(--line);
+  }
+  .enquiry-panel :is(.destination label, .travel-dates button) { scroll-margin-bottom: 6rem; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .enquiry-rail::after, .step-number, .enquiry-options label { transition: none; }
-  .enquiry-panel fieldset { animation: none; }
+@media (max-width: 560px) {
+  .enquiry-rail { margin-left: 0; }
+}
+@media (max-width: 400px) {
+  .rough-months { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .date-summary { gap: .4rem; }
+  .date-summary span { display: grid; flex: 1; }
+  .enquiry-rail li > button { min-width: 44px; }
+  .step-number { width: 38px; height: 38px; margin-block: 3px; }
+  .enquiry-actions .button { min-width: 0; padding-inline: 1rem; }
+  .traveller-counter-label { font-size: .9rem; }
 }

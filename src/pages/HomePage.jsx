@@ -1,5 +1,5 @@
 import { LiquidLink } from "../LiquidButton.jsx";
-import Photo from "./Photo.jsx";
+import Photo, { ResponsiveImage } from "./Photo.jsx";
 import HomeHero from "./HomeHero.jsx";
 import KenyanCulture from "./KenyanCulture.jsx";
 import { MombasaOldTownPhoto } from "./MombasaOldTownPhoto.jsx";
@@ -7,7 +7,7 @@ import { MombasaOldTownPhoto } from "./MombasaOldTownPhoto.jsx";
 function JourneyScene({ id, region, title, copy, photo, alt, href, action }) {
   return (
     <article className="journey-scene" id={id} aria-labelledby={id + "-title"} data-reveal="">
-      <img className="journey-scene-photo" src={photo} alt={alt} loading="lazy" decoding="async" />
+      <ResponsiveImage className="journey-scene-photo" src={photo} alt={alt} loading="lazy" decoding="async" />
       <div className="wrap journey-scene-content">
         <div className="journey-scene-copy">
           <p className="eyebrow">{region}</p>
@@ -43,14 +43,14 @@ export default function HomePage() {
           <div className="wrap mara-feature-layout" data-reveal="">
             <div className="mara-feature-caption">
               <p className="eyebrow">Southwestern Kenya · Safari</p>
-              <h2 id="maasai-mara-title">Maasai <em>Mara</em></h2>
-              <p className="mara-feature-description">Set out at first light for the open plains and the bends of the Mara River.</p>
+              <h2 id="maasai-mara-title">Maasai Mara</h2>
+              <p className="mara-feature-description">Follow the tracks of lion prides across the plains at first light. Later, head down to the bends of the Mara River to look for hippos in the shallows.</p>
               <LiquidLink className="mara-feature-link" href="/destinations/maasai-mara.html">
                 Explore Maasai Mara
               </LiquidLink>
             </div>
             <div className="mara-feature-photo">
-              <img src="/photos/maasai-mara1.jpg" alt="A male lion standing in tall grass" width="1024" height="576" loading="lazy" decoding="async" />
+              <ResponsiveImage src="/photos/maasai-mara1.jpg" alt="A male lion standing in tall grass" width="1024" height="576" loading="lazy" decoding="async" />
             </div>
           </div>
         </article>
@@ -98,6 +98,10 @@ export default function HomePage() {
       </section>
 
       <KenyanCulture />
+      <div className="planning-invite">
+        <h2>Where would you like to go?</h2>
+        <LiquidLink className="button-primary" href="/enquire.html">Plan your journey</LiquidLink>
+      </div>
     </main>
   );
 }

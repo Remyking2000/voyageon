@@ -1,29 +1,34 @@
+import { ResponsiveImage } from "./Photo.jsx";
+import { destinations } from "../destination-links.js";
 import { LiquidLink } from "../LiquidButton.jsx";
+
 export function TripIntro({ titleId, title, eyebrow, photo, alt, description, tagline, backHref, photoClass }) {
   const guideId = titleId === "destination-title" ? "guide-title" : "collection-guide";
 
+  const place = destinations.find(item => item.name === title);
   return (
-    <section className="hero trip-hero" aria-labelledby={titleId}>
-      <img className={photoClass ? "hero-photo " + photoClass : "hero-photo"} src={photo} alt={alt} fetchPriority="high" />
-      <div className="wrap hero-inner">
-        <div className="hero-heading">
-          <p className="eyebrow hero-label">{eyebrow}</p>
-          <h1 id={titleId}>{title}</h1>
-        </div>
-        <div className="hero-bottom">
+    <>
+      <section className="hero trip-hero" aria-labelledby={titleId}>
+        <ResponsiveImage className={photoClass ? "hero-photo " + photoClass : "hero-photo"} src={photo} alt={alt} fetchPriority="high" />
+        <div className="wrap hero-inner">
+          <div className="hero-heading">
+            <p className="eyebrow hero-label">{eyebrow}</p>
+            <h1 id={titleId}>{title}</h1>
+          </div>
+          {tagline && <p className="destination-tagline">{tagline}</p>}
           <div className="trip-hero-links">
-            <LiquidLink className="button-primary" href={"#" + guideId}>
+            {place && <LiquidLink className="hero-explore" href={"/enquire.html?destination=" + place.slug}>Plan this trip</LiquidLink>}
+            <LiquidLink className={place ? "hero-secondary" : "hero-explore"} href={"#" + guideId}>
               {backHref ? "What to experience" : "Explore the guide"}
             </LiquidLink>
-            {backHref && <a className="destination-link" href={backHref}>All destinations</a>}
-          </div>
-          <div className="hero-intro">
-            {tagline && <p className="destination-tagline">{tagline}</p>}
-            <p className="hero-copy">{description}</p>
           </div>
         </div>
+      </section>
+      <div className="wrap trip-summary">
+        <p>{description}</p>
+        {backHref && <a className="destination-link" href={backHref}>All destinations</a>}
       </div>
-    </section>
+    </>
   );
 }
 

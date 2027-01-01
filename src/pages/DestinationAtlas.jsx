@@ -1,3 +1,4 @@
+import { ResponsiveImage } from "./Photo.jsx";
 import { LiquidButton, LiquidLink } from "../LiquidButton.jsx";
 import { useEffect, useRef, useState } from "react";
 import { destinationGroups } from "../destination-links.js";
@@ -45,10 +46,18 @@ export default function DestinationAtlas() {
   const [preview, setPreview] = useState(null);
   const [enlarged, setEnlarged] = useState(false);
   const card = useRef(null);
+  const viewport = useRef(null);
   const hoverTimer = useRef(null);
   const active = preview ?? selected;
 
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
+  useEffect(() => {
+    if (!enlarged) return;
+    const map = viewport.current;
+    const pin = map.querySelector(".active").getBoundingClientRect();
+    const bounds = map.getBoundingClientRect();
+    map.scrollTo({ left: pin.left - bounds.left - bounds.width / 2, top: pin.top - bounds.top - bounds.height / 2, behavior: "instant" });
+  }, [enlarged]);
 
   function schedulePreview(place) {
     clearTimeout(hoverTimer.current);
@@ -59,8 +68,8 @@ export default function DestinationAtlas() {
     clearTimeout(hoverTimer.current);
     setSelected(place);
     setPreview(null);
-    if (window.matchMedia("(max-width: 760px)").matches) {
-      card.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    if (window.matchMedia("(max-width: 920px)").matches) {
+      requestAnimationFrame(() => card.current?.scrollIntoView({ block: "nearest" }));
     }
   }
 
@@ -68,7 +77,7 @@ export default function DestinationAtlas() {
     <section className="atlas wrap" aria-labelledby="atlas-title">
       <header className="atlas-heading">
         <p className="eyebrow">Destination atlas</p>
-        <h1 id="atlas-title">Explore <em>Kenya.</em></h1>
+        <h1 id="atlas-title">Explore Kenya</h1>
       </header>
       <label className="atlas-picker">Choose a destination
         <select value={selected.slug} onChange={e => select(entries.find(place => place.slug === e.target.value))}>
@@ -79,12 +88,20 @@ export default function DestinationAtlas() {
       </label>
       <div className="atlas-spread">
         <div className="atlas-map">
-          <div className={enlarged ? "atlas-viewport enlarged" : "atlas-viewport"}>
+          <div ref={viewport} className={enlarged ? "atlas-viewport enlarged" : "atlas-viewport"}>
           <svg viewBox="0 0 680 650" role="group" aria-label="Kenya destination map">
             <image href="/assets/kenya-atlas.svg" width="680" height="650" aria-hidden="true" />
+            <g className="atlas-labels" textAnchor="middle" aria-hidden="true">
+              <text x="62" y="210">Uganda</text>
+              <text x="473" y="46">Ethiopia</text>
+              <text x="625" y="270">Somalia</text>
+              <text x="192" y="538">Tanzania</text>
+              <text x="370" y="205" className="map-country">Kenya</text>
+              <text x="565" y="600">Indian Ocean</text>
+            </g>
             {entries.map(place => (
-              <g key={place.slug} role="button" tabIndex="0" aria-label={place.name}
-                aria-pressed={selected.slug === place.slug} className={"atlas-pin" + (active.slug === place.slug ? " active" : "")}
+              <g key={place.slug} role="button" tabIndex="0" aria-label={place.name.includes(place.label) ? place.name : place.label + ", " + place.name}
+                aria-pressed={selected.slug === place.slug} data-place={place.slug} className={"atlas-pin" + (active.slug === place.slug ? " active" : "")}
                 transform={`translate(${place.x} ${place.y})`}
                 onPointerEnter={e => { if (e.pointerType === "mouse") schedulePreview(place); }}
                 onPointerLeave={e => { if (e.pointerType === "mouse") schedulePreview(null); }}
@@ -93,7 +110,7 @@ export default function DestinationAtlas() {
                 onClick={() => select(place)} onKeyDown={e => {
                   if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(place); }
                 }}>
-                <circle r="9" fill="transparent" />
+                <circle r="11" fill="transparent" />
                 <path d={`M0 0 L${place.dx} ${place.dy}`} />
                 <circle className="atlas-dot" r="4.5" />
                 <text x={place.dx + (place.dx < 0 ? -3 : 3)} y={place.dy} dy=".32em" textAnchor={place.dx < 0 ? "end" : "start"}>{place.label}</text>
@@ -106,13 +123,13 @@ export default function DestinationAtlas() {
             {enlarged ? "Fit map" : "Enlarge map"}
           </LiquidButton>
         </div>
-        <article className="atlas-card" ref={card} aria-label="Destination preview">
-          <img key={active.slug} src={active.image} alt={active.alt} />
+        <article className="atlas-card" ref={card} aria-label="Destination preview" aria-live="polite" aria-atomic="true">
+          <ResponsiveImage key={active.slug} sizes="(max-width: 920px) 100vw, 40vw" src={active.image} alt={active.alt} />
           <div key={active.slug + "-copy"} className="atlas-card-copy">
             <p className="eyebrow">{active.region}</p>
             <h2>{active.name}</h2>
             <p>{active.description}</p>
-            <LiquidLink className="button-primary" href={active.path} aria-label={`Explore ${active.name}`}>Explore destination</LiquidLink>
+            <LiquidLink className="button-primary" href={active.path}>Explore destination</LiquidLink>
           </div>
         </article>
       </div>

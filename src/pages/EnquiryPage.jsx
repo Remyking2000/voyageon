@@ -82,7 +82,14 @@ export default function EnquiryPage() {
   const heading = useRef(null);
   const changedStep = useRef(false);
   useEffect(() => {
-    if (changedStep.current) heading.current?.focus();
+    const slug = new URLSearchParams(window.location.search).get("destination");
+    const place = destinations.find(item => item.slug === slug);
+    if (place) setAnswers(previous => ({ ...previous, destination: place.name }));
+  }, []);
+  useEffect(() => {
+    if (!changedStep.current) return;
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [step, status === "sent"]);
   function update(fields) {
     setAnswers(previous => ({ ...previous, ...fields }));
@@ -135,11 +142,17 @@ export default function EnquiryPage() {
   }
   return <main id="main" className="enquiry-main">
     <LiquidLink className="enquiry-close" href="/index.html" aria-label="Close questionnaire and return to homepage">
-      <span aria-hidden="true">×</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d="M5 5 19 19M19 5 5 19" />
+      </svg>
     </LiquidLink>
     <ol className="enquiry-rail" aria-label="Enquiry progress" style={{ "--progress": step / (stages.length - 1) }}>
       {stages.map((label, i) => <li key={label} aria-current={step === i ? "step" : undefined} className={i < step ? "complete" : undefined}>
-        <span className="step-number">{i + 1}</span><span className="step-name">{label}</span>
+        {i < step && status !== "sent" ? (
+          <button type="button" disabled={status === "sending"} onClick={() => move(i)} aria-label={"Edit " + label}>
+            <span className="step-number">✓</span><span className="step-name">{label}</span>
+          </button>
+        ) : <span><span className="step-number">{i + 1}</span><span className="step-name">{label}</span></span>}
       </li>)}
     </ol>
     <section className="enquiry-panel" aria-labelledby="enquiry-title">
@@ -186,10 +199,10 @@ export default function EnquiryPage() {
             </>}
           </fieldset>
           {status === "invalid" && <p role="alert">Please check your email address and contact details.</p>}
-          {status === "delivery-error" && <p role="alert">We couldn’t confirm delivery. Your answers are still here. Please try again.</p>}
+          {status === "delivery-error" && <p role="alert">We couldn’t confirm delivery. Your answers are still here. Please try again or <a href="/contact.html" target="_blank" rel="noreferrer">contact us</a>.</p>}
           <div className="enquiry-actions">
             {step > 0 && <LiquidButton type="button" disabled={status === "sending"} onClick={() => move(step - 1)}>Back</LiquidButton>}
-            <LiquidButton className="button button-primary" disabled={status === "sending" || datesIncomplete}>{step < contactStep ? "Continue" : status === "sending" ? "Sending…" : "Send enquiry"}</LiquidButton>
+            <LiquidButton className="button button-primary" disabled={status === "sending" || datesIncomplete || (step === 0 && !q.destination) || (step === 1 && !q.timing) || (step === 2 && !q.party)}>{step < contactStep ? "Continue" : status === "sending" ? "Sending…" : "Send enquiry"}</LiquidButton>
           </div>
         </form>}
     </section>

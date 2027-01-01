@@ -168,8 +168,8 @@ export const collections = {
         titleId="collection-title"
         title="Kenya safaris"
         eyebrow="Wildlife in Kenya"
-        photo="/photos/maasai-mara1.jpg"
-        alt="A lion standing in tall grass in the Maasai Mara"
+        photo="/assets/mara-storm.jpg"
+        alt="Clouds above the Maasai Mara plains"
         description="Start close to Nairobi or follow the wildlife farther afield, from the Maasai Mara and Amboseli to Tsavo, Lake Nakuru, Laikipia and Samburu."
       />
     ),

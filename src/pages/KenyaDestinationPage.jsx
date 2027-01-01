@@ -38,7 +38,7 @@ export default function KenyaDestinationPage({ content }) {
       </TripGuide>
       <div className="wrap destination-next" data-reveal="">
         <a className="destination-link" href={destinationsPath}>All destinations</a>
-        <LiquidLink className="button-primary" href="/contact.html">Plan this trip</LiquidLink>
+        <LiquidLink className="button-primary" href={"/enquire.html?destination=" + slug}>Plan this trip</LiquidLink>
       </div>
     </main>
   );

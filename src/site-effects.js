@@ -9,7 +9,7 @@ export function startSiteEffects() {
   const siteHeader = document.querySelector(".site-header");
   const primaryNav = document.querySelector("#primary-nav");
   const mobileToggle = document.querySelector(".menu-toggle");
-  const mobileLayout = window.matchMedia("(max-width: 1020px)");
+  const mobileLayout = window.matchMedia("(max-width: 1120px)");
   let previousScroll = Math.max(0, window.scrollY);
   let scrollFramePending = false;
 
@@ -20,7 +20,7 @@ export function startSiteEffects() {
     else destinationMenu.open = false;
   }
 
-  siteHeader.classList.add("mobile-nav-ready");
+
   mobileToggle.hidden = false;
   mobileToggle.addEventListener("click", () => {
     setMobileMenu(mobileToggle.getAttribute("aria-expanded") === "false");
@@ -60,6 +60,11 @@ export function startSiteEffects() {
     }
   }, { signal });
 
+  document.addEventListener("focusin", event => {
+    if (!siteHeader.contains(event.target)) setMobileMenu(false);
+    else if (!destinationMenu.contains(event.target)) destinationMenu.open = false;
+  }, { signal });
+
   primaryNav.addEventListener("click", (event) => {
     if (event.target.closest("a")) {
       if (mobileLayout.matches) setMobileMenu(false);
@@ -90,9 +95,6 @@ export function startSiteEffects() {
     });
 
     for (const section of document.querySelectorAll("[data-reveal]")) {
-      if (section.getBoundingClientRect().top >= window.innerHeight) {
-        section.classList.add("awaiting-reveal");
-      }
       revealObserver.observe(section);
     }
   }

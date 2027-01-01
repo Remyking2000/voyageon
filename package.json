@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "npm run build && playwright test"
   },
   "dependencies": {
     "country-flag-emoji-polyfill": "^0.1.10",
@@ -16,7 +17,9 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@vitejs/plugin-react": "^5.2.0",
+    "sharp": "^0.35.6",
     "vite": "^7.3.8"
   }
 }

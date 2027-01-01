@@ -7,7 +7,6 @@ export default function PrivacyPage() {
     <section aria-labelledby="website-data">
       <h2 id="website-data">Using the website</h2>
       <p>You can browse this site without creating an account. When you send a trip enquiry, we receive your travel preferences, group size and contact details by email and use them to plan your trip and reply. A hosting provider may process technical information such as your IP address, requested page and browser details to deliver the site, diagnose problems and protect the service.</p>
-      <p>Your browser requests typefaces from Google Fonts. Google receives technical details such as your IP address and browser information to serve those files. See <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts’ privacy information</a>.</p>
     </section>
 
     <section aria-labelledby="instagram-inquiries">

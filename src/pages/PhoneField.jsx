@@ -20,10 +20,10 @@ export default function PhoneField({ country, value, invalid, onChange }) {
   const prefix = "+" + getCountryCallingCode(country);
   const flag = String.fromCodePoint(...Array.from(country, letter => letter.charCodeAt(0) + 127397));
   const query = searchKey(search.trim());
-  const matches = countries.filter(item =>
+  const matches = open ? countries.filter(item =>
     searchKey(item.name).includes(query) || item.code.toLowerCase() === query ||
     item.prefix.startsWith(query.startsWith("+") ? query : "+" + query)
-  );
+  ) : [];
 
   function closePicker() {
     setOpen(false);
@@ -56,9 +56,15 @@ export default function PhoneField({ country, value, invalid, onChange }) {
         <input type="search" autoFocus aria-label="Search countries or calling codes"
           placeholder="Search country or calling code" value={search} onChange={event => setSearch(event.target.value)}
           onKeyDown={event => {
-            if (event.key === "Enter") event.preventDefault();
+            if (event.key === "Enter") {
+              event.preventDefault();
+              if (matches.length === 1) {
+                onChange({ phoneCountry: matches[0].code });
+                closePicker();
+              }
+            }
           }} />
-        {matches.length > 0 ? <ul className="phone-country-results" key={query}>
+        {matches.length > 0 ? <ul className="phone-country-results" aria-label="Matching countries">
           {matches.map(item => <li key={item.code}>
             <LiquidButton type="button" aria-pressed={item.code === country} onClick={() => {
               onChange({ phoneCountry: item.code });
