@@ -1,5 +1,4 @@
 import { destinationGroups, destinations, destinationsPath } from "./destination-links.js";
-import { LiquidButton, LiquidLink } from "./LiquidButton.jsx";
 
 const primaryLinks = [
   { name: "Safari", path: "/destinations/safari.html" },
@@ -19,10 +18,10 @@ function SiteHeader({ pagePath }) {
           <span className="brand-mark"><img src="/assets/voyageon-logo.jpg" alt="" width="500" height="500" /></span>
           <span className="brand-name">Voyageon <small>Tours</small></span>
         </a>
-        <LiquidButton className="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>
+        <button className="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>
           <span className="menu-toggle-icon" aria-hidden="true"></span>
           <span>Menu</span>
-        </LiquidButton>
+        </button>
         <nav id="primary-nav" aria-label="Main navigation">
           <div className="destination-nav">
             <a className="primary-link" href={destinationsPath} aria-current={pagePath === destinationsPath ? "page" : undefined}>Destinations</a>
@@ -51,9 +50,9 @@ function SiteHeader({ pagePath }) {
           {primaryLinks.map(({ name, path }) => (
             <a className="primary-link" key={path} href={path} aria-current={pagePath === path ? "page" : undefined}>{name}</a>
           ))}
-          <LiquidLink className="header-cta" href={place ? "/enquire.html?destination=" + place.slug : "/enquire.html"} aria-current={pagePath === "/enquire.html" ? "page" : undefined}>
+          <a className="button header-cta" href={place ? "/enquire.html?destination=" + place.slug : "/enquire.html"} aria-current={pagePath === "/enquire.html" ? "page" : undefined}>
             Enquire now
-          </LiquidLink>
+          </a>
         </nav>
       </div>
     </header>

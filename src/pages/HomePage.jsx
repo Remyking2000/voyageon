@@ -1,4 +1,3 @@
-import { LiquidLink } from "../LiquidButton.jsx";
 import Photo, { ResponsiveImage } from "./Photo.jsx";
 import HomeHero from "./HomeHero.jsx";
 import KenyanCulture from "./KenyanCulture.jsx";
@@ -13,7 +12,7 @@ function JourneyScene({ id, region, title, copy, photo, alt, href, action }) {
           <p className="eyebrow">{region}</p>
           <h3 id={id + "-title"}>{title}</h3>
           <p>{copy}</p>
-          <LiquidLink className="journey-scene-button" href={href}>{action}</LiquidLink>
+          <a className="button journey-scene-button" href={href}>{action}</a>
         </div>
       </div>
     </article>
@@ -45,9 +44,9 @@ export default function HomePage() {
               <p className="eyebrow">Southwestern Kenya · Safari</p>
               <h2 id="maasai-mara-title">Maasai Mara</h2>
               <p className="mara-feature-description">Follow the tracks of lion prides across the plains at first light. Later, head down to the bends of the Mara River to look for hippos in the shallows.</p>
-              <LiquidLink className="mara-feature-link" href="/destinations/maasai-mara.html">
+              <a className="button mara-feature-link" href="/destinations/maasai-mara.html">
                 Explore Maasai Mara
-              </LiquidLink>
+              </a>
             </div>
             <div className="mara-feature-photo">
               <ResponsiveImage src="/photos/maasai-mara1.jpg" alt="A male lion standing in tall grass" width="1024" height="576" loading="lazy" decoding="async" />
@@ -100,7 +99,7 @@ export default function HomePage() {
       <KenyanCulture />
       <div className="planning-invite">
         <h2>Where would you like to go?</h2>
-        <LiquidLink className="button-primary" href="/enquire.html">Plan your journey</LiquidLink>
+        <a className="button button-primary" href="/enquire.html">Plan your journey</a>
       </div>
     </main>
   );

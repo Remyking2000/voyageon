@@ -21,7 +21,7 @@
   z-index: -1;
   background: linear-gradient(#10221fe6, #0c221cc4 50%, #0d211df7), url('/assets/mara-zebras-poster.jpg') center / cover;
 }
-.enquiry-close.liquid-button {
+.enquiry-close.button {
   position: absolute;
   top: max(1rem, env(safe-area-inset-top));
   right: max(var(--gutter), env(safe-area-inset-right));
@@ -116,7 +116,6 @@
   cursor: pointer;
 }
 .phone-country-results button[aria-pressed="true"] { background: #30484a; }
-.phone-country-results .liquid-button-fill { justify-content: space-between; }
 .phone-country-results button:focus-visible { outline-offset: -3px; }
 .phone-country-picker p { padding: 8px; color: var(--muted); }
 .phone-prefix { padding-left: 10px; white-space: nowrap; }
@@ -129,7 +128,6 @@
   position: relative; display: grid; place-items: center; padding: 12px 10px; min-height: clamp(54px, 3.9vw, 78px);
   background: var(--surface-dark); border: 1px solid #ffffff61;
   font-size: clamp(.9rem, .72rem + .3vw, 1.14rem); font-weight: 440; letter-spacing: .012em; cursor: pointer;
-  transition: background .2s, color .2s;
 }
 .enquiry-options input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .enquiry-options label:has(:checked) { background: var(--paper); color: var(--deep-slate); }
@@ -237,16 +235,18 @@
 .phone-country-results button { font-size: 1rem; }
 .phone-country-results button[aria-pressed="true"] { border-left: 3px solid var(--link-accent); }
 .enquiry-options label:has(:checked) { box-shadow: inset 0 -3px var(--rust); }
-.enquiry-options label:has(:checked) .liquid-button-fill,
-.calendar-day[aria-pressed="true"] .liquid-button-fill,
-.rough-months button[aria-pressed="true"] .liquid-button-fill { background: var(--paper); }
-.enquiry-options label:has(:checked)::before { background: var(--paper); }
-.enquiry-options label:has(:checked) .liquid-button-fill { box-shadow: inset 0 -3px var(--rust); }
+@media (hover: hover) {
+  .enquiry-options label:hover:has(input:enabled:not(:checked)),
+  .enquiry-panel button:enabled:hover:not(.button, [aria-pressed="true"], [data-between="true"]) {
+    background-color: #36544a;
+    border-color: var(--link-accent);
+  }
+}
 @media (max-width: 760px) {
   .enquiry-main { padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-left), env(safe-area-inset-right)) 2rem; }
   .enquiry-rail { width: min(100% - 3.6rem, 26rem); margin: 0 auto 2.1rem; }
   .step-name { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .enquiry-close.liquid-button { right: 1rem; }
+  .enquiry-close.button { right: 1rem; }
   .enquiry-options.destination { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .enquiry-options.timing, .enquiry-panel .enquiry-fields, .calendar-months { grid-template-columns: 1fr; }
   .enquiry-panel .enquiry-options { gap: .5rem; }

@@ -150,56 +150,20 @@ p { text-wrap: pretty; }
 .button-primary { background: var(--rust); color: var(--paper); }
 .header-cta, .hero-secondary { border-color: #fff9; color: var(--paper); }
 .header-cta { min-height: 44px; padding: .98em 1.45em; }
-:where(button:enabled, .button):active { translate: 0 1px; }
-
-.liquid-button {
-  --fill-color: #f0b098;
-  position: relative;
-  overflow: hidden;
-  box-shadow: none;
+button, .button, .enquiry-options label {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, translate .1s ease;
 }
-.liquid-button::before, .liquid-button-fill {
-  --surface: 126%;
-  --crest: calc(var(--surface) - 24%);
-  --trough: calc(var(--surface) + 20%);
-  position: absolute;
-  inset: 0;
-  background: var(--fill-color);
-  clip-path: polygon(0 var(--surface), 24% var(--crest), 49% var(--surface), 75% var(--trough), 100% var(--surface), 100% 100%, 0 100%);
-  clip-path: shape(
-    from 0 var(--surface),
-    curve to 53% var(--surface) with 11% var(--crest) / 32% var(--crest),
-    curve to 100% var(--surface) with 72% var(--trough) / 89% var(--trough),
-    line to 100% 100%, line to 0 100%, close
-  );
-  transition: clip-path .92s cubic-bezier(.4, .05, .24, 1);
-  pointer-events: none;
-}
-.liquid-button::before {
-  content: "";
-  opacity: .56;
-  transform: scaleX(-1);
-  transition-duration: .74s;
-}
-.liquid-button-label { display: contents; }
-.liquid-button-fill {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: inherit;
-  padding: inherit;
-  color: var(--deep-slate);
-}
-.liquid-button:not(:disabled, :has(input:disabled)):is(:hover, :focus-visible, :has(input:focus-visible))::before,
-.liquid-button:not(:disabled, :has(input:disabled)):is(:hover, :focus-visible, :has(input:focus-visible)) .liquid-button-fill {
-  --surface: -25%;
-  --crest: calc(var(--surface) + 22%);
-  --trough: calc(var(--surface) - 24%);
+@media (hover: hover) {
+  .button-primary:enabled:hover, a.button-primary:hover { background-color: #70331f; }
+  .button:is(.hero-explore, .journey-scene-button):hover { background-color: #eadcc8; }
+  .button.mara-feature-link:hover { background-color: var(--rust); color: var(--paper); }
+  .button:is(.header-cta, .hero-secondary, .enquiry-close):hover,
+  .hero-scene-controls button:hover, .header-inner .menu-toggle:hover,
+  .atlas-map .atlas-zoom:hover { background-color: var(--paper); color: var(--deep-slate); }
 }
 
-@media (hover: none) {
-  .liquid-button:not(:focus-visible, :has(input:focus-visible))::before,
-  .liquid-button:not(:focus-visible, :has(input:focus-visible)) .liquid-button-fill { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(button:enabled, a.button, .enquiry-options label:has(:enabled)):active { translate: 0 1px; }
 }
 
 /* Film and destination covers */
@@ -509,5 +473,4 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  :where(button:enabled, .button):active { translate: none; }
 }

@@ -1,6 +1,5 @@
 import { ResponsiveImage } from "./Photo.jsx";
 import { destinations } from "../destination-links.js";
-import { LiquidLink } from "../LiquidButton.jsx";
 
 export function TripIntro({ titleId, title, eyebrow, photo, alt, description, tagline, backHref, photoClass }) {
   const guideId = titleId === "destination-title" ? "guide-title" : "collection-guide";
@@ -17,10 +16,10 @@ export function TripIntro({ titleId, title, eyebrow, photo, alt, description, ta
           </div>
           {tagline && <p className="destination-tagline">{tagline}</p>}
           <div className="trip-hero-links">
-            {place && <LiquidLink className="hero-explore" href={"/enquire.html?destination=" + place.slug}>Plan this trip</LiquidLink>}
-            <LiquidLink className={place ? "hero-secondary" : "hero-explore"} href={"#" + guideId}>
+            {place && <a className="button hero-explore" href={"/enquire.html?destination=" + place.slug}>Plan this trip</a>}
+            <a className={place ? "button hero-secondary" : "button hero-explore"} href={"#" + guideId}>
               {backHref ? "What to experience" : "Explore the guide"}
-            </LiquidLink>
+            </a>
           </div>
         </div>
       </section>

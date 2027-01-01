@@ -1,5 +1,4 @@
 import { ResponsiveImage } from "./Photo.jsx";
-import { LiquidButton, LiquidLink } from "../LiquidButton.jsx";
 import { useEffect, useRef, useState } from "react";
 import { destinationGroups } from "../destination-links.js";
 import { places } from "./DestinationPage.jsx";
@@ -119,9 +118,9 @@ export default function DestinationAtlas() {
           </svg>
           </div>
           <span className="atlas-north" aria-hidden="true">▲ N</span>
-          <LiquidButton type="button" className="atlas-zoom" aria-pressed={enlarged} onClick={() => setEnlarged(!enlarged)}>
+          <button type="button" className="atlas-zoom" aria-pressed={enlarged} onClick={() => setEnlarged(!enlarged)}>
             {enlarged ? "Fit map" : "Enlarge map"}
-          </LiquidButton>
+          </button>
         </div>
         <article className="atlas-card" ref={card} aria-label="Destination preview" aria-live="polite" aria-atomic="true">
           <ResponsiveImage key={active.slug} sizes="(max-width: 920px) 100vw, 40vw" src={active.image} alt={active.alt} />
@@ -129,7 +128,7 @@ export default function DestinationAtlas() {
             <p className="eyebrow">{active.region}</p>
             <h2>{active.name}</h2>
             <p>{active.description}</p>
-            <LiquidLink className="button-primary" href={active.path}>Explore destination</LiquidLink>
+            <a className="button button-primary" href={active.path}>Explore destination</a>
           </div>
         </article>
       </div>

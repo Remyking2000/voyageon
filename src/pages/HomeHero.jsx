@@ -1,6 +1,5 @@
 import { ResponsiveImage } from "./Photo.jsx";
 import { useEffect, useRef, useState } from "react";
-import { LiquidButton, LiquidLink } from "../LiquidButton.jsx";
 import { destinationsPath } from "../destination-links.js";
 
 const scenes = [
@@ -25,11 +24,11 @@ function Film({ src, playing }) {
 }
 
 function Control({ label, path, onClick }) {
-  return <LiquidButton type="button" aria-label={label} onClick={onClick}>
+  return <button type="button" aria-label={label} onClick={onClick}>
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
       <path d={path} />
     </svg>
-  </LiquidButton>;
+  </button>;
 }
 
 export default function HomeHero() {
@@ -102,7 +101,7 @@ export default function HomeHero() {
         <div className="hero-heading">
           <p className="eyebrow hero-label">Safaris &amp; coastal escapes</p>
           <h1 id="hero-title">Kenya, up&nbsp;close</h1>
-          <LiquidLink className="hero-explore" href={destinationsPath}>Explore journeys</LiquidLink>
+          <a className="button hero-explore" href={destinationsPath}>Explore journeys</a>
         </div>
         <div className="hero-bottom" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
           <div aria-live={playing ? "off" : "polite"}>

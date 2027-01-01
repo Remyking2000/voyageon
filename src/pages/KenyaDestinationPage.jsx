@@ -1,4 +1,3 @@
-import { LiquidLink } from "../LiquidButton.jsx";
 import { destinationsPath } from "../destination-links.js";
 import { guidePhotos } from "./kenya-guide-photos.js";
 import { TripGuide, TripIntro } from "./TripSections.jsx";
@@ -38,7 +37,7 @@ export default function KenyaDestinationPage({ content }) {
       </TripGuide>
       <div className="wrap destination-next" data-reveal="">
         <a className="destination-link" href={destinationsPath}>All destinations</a>
-        <LiquidLink className="button-primary" href={"/enquire.html?destination=" + slug}>Plan this trip</LiquidLink>
+        <a className="button button-primary" href={"/enquire.html?destination=" + slug}>Plan this trip</a>
       </div>
     </main>
   );

@@ -1,5 +1,4 @@
 import { ResponsiveImage } from "./Photo.jsx";
-import { LiquidLink } from "../LiquidButton.jsx";
 export default function ContactPage() {
   return (
     <main id="main" className="contact-main">
@@ -12,7 +11,7 @@ export default function ContactPage() {
             <section aria-labelledby="contact-trip">
               <h2 id="contact-trip">Planning a trip?</h2>
               <p>Share your dates, group size and the places you have in mind.</p>
-              <LiquidLink className="button-primary" href="/enquire.html">Start your enquiry</LiquidLink>
+              <a className="button button-primary" href="/enquire.html">Start your enquiry</a>
             </section>
             <section aria-labelledby="contact-instagram">
               <h2 id="contact-instagram">Have a question?</h2>

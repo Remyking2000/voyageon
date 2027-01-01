@@ -1,4 +1,3 @@
-import { LiquidLink } from "../LiquidButton.jsx";
 import Photo from "./Photo.jsx";
 import { destinationsPath } from "../destination-links.js";
 import { MombasaOldTownPhoto } from "./MombasaOldTownPhoto.jsx";
@@ -59,7 +58,7 @@ export const places = {
     next: (
       <div className="wrap destination-next" data-reveal="">
         <a className="destination-link" href={destinationsPath}>All destinations</a>
-        <LiquidLink className="button-primary" href="/destinations/nairobi-national-park.html">Explore Nairobi National Park</LiquidLink>
+        <a className="button button-primary" href="/destinations/nairobi-national-park.html">Explore Nairobi National Park</a>
       </div>
     ),
   },
@@ -117,7 +116,7 @@ export const places = {
     next: (
       <div className="wrap destination-next" data-reveal="">
         <a className="destination-link" href={destinationsPath}>All destinations</a>
-        <LiquidLink className="button-primary" href="/destinations/maasai-mara.html">Explore Maasai Mara</LiquidLink>
+        <a className="button button-primary" href="/destinations/maasai-mara.html">Explore Maasai Mara</a>
       </div>
     ),
   },
@@ -176,7 +175,7 @@ export const places = {
     next: (
       <div className="wrap destination-next" data-reveal="">
         <a className="destination-link" href={destinationsPath}>All destinations</a>
-        <LiquidLink className="button-primary" href="/destinations/amboseli.html">Explore Amboseli</LiquidLink>
+        <a className="button button-primary" href="/destinations/amboseli.html">Explore Amboseli</a>
       </div>
     ),
   },
@@ -235,7 +234,7 @@ export const places = {
     next: (
       <div className="wrap destination-next" data-reveal="">
         <a className="destination-link" href={destinationsPath}>All destinations</a>
-        <LiquidLink className="button-primary" href="/destinations/kilifi.html">Explore Kilifi</LiquidLink>
+        <a className="button button-primary" href="/destinations/kilifi.html">Explore Kilifi</a>
       </div>
     ),
   },
@@ -291,7 +290,7 @@ export const places = {
     next: (
       <div className="wrap destination-next" data-reveal="">
         <a className="destination-link" href={destinationsPath}>All destinations</a>
-        <LiquidLink className="button-primary" href="/destinations/mombasa.html">Explore Mombasa</LiquidLink>
+        <a className="button button-primary" href="/destinations/mombasa.html">Explore Mombasa</a>
       </div>
     ),
   },
